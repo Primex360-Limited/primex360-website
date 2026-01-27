@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -8,8 +9,23 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-8 lg:flex-row lg:justify-between">
           <div className="max-w-sm">
-            <Link href="/" className="text-xl font-bold text-[var(--foreground)]">
-              Primex360
+            <Link href="/" className="flex items-center gap-2">
+              <Image 
+                src="/PRIMEX360.svg" 
+                alt="Primex360 Logo" 
+                width={100} 
+                height={48} 
+                className="h-12 w-auto dark:hidden"
+                unoptimized
+              />
+              <Image 
+                src="/black_Logo.png" 
+                alt="Primex360 Logo" 
+                width={100} 
+                height={48} 
+                className="hidden h-12 w-auto dark:block"
+                unoptimized
+              />
             </Link>
             <p className="mt-4 text-[var(--muted-foreground)] leading-relaxed">
               Global software consultancy building premium digital solutions. 
