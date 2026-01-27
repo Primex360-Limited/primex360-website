@@ -1,0 +1,116 @@
+"use client";
+
+import { useState } from "react";
+import { Mail, MapPin, Phone } from "lucide-react";
+
+export default function Contact() {
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setStatus("loading");
+    // Simulate API call
+    setTimeout(() => setStatus("success"), 1500);
+  }
+
+  return (
+    <div className="bg-[var(--background)] min-h-screen">
+      <section className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div className="grid lg:grid-cols-2 gap-16">
+          
+          {/* Contact Info */}
+          <div>
+            <h1 className="text-4xl font-bold text-[var(--foreground)] sm:text-5xl">Let&apos;s Talk.</h1>
+            <p className="mt-6 text-xl text-[var(--muted-foreground)]">
+              Have a project in mind? We&apos;d love to hear from you. Tell us about your goals and we&apos;ll help you achieve them.
+            </p>
+            
+            <div className="mt-12 space-y-8">
+              <div className="flex items-start gap-4">
+                <Mail className="w-6 h-6 text-[var(--accent)] mt-1" />
+                <div>
+                  <h3 className="text-[var(--foreground)] font-medium">Email Us</h3>
+                  <p className="text-[var(--muted-foreground)]">hello@primex360.com</p>
+                  <p className="text-xs text-[var(--muted-foreground)]/80 mt-1">We&apos;ll get back to you within 24 hours.</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-4">
+                <MapPin className="w-6 h-6 text-[var(--accent)] mt-1" />
+                <div>
+                  <h3 className="text-[var(--foreground)] font-medium">Visit Us</h3>
+                  <p className="text-[var(--muted-foreground)]">123 Tech Boulevard, Silicon Valley, CA</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-4">
+                <Phone className="w-6 h-6 text-[var(--accent)] mt-1" />
+                <div>
+                  <h3 className="text-[var(--foreground)] font-medium">Call Us</h3>
+                  <p className="text-[var(--muted-foreground)]">+1 (555) 123-4567</p>
+                  <p className="text-xs text-[var(--muted-foreground)]/80 mt-1">Mon-Fri from 9am to 6pm EST.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Contact Form */}
+          <div className="bg-[var(--muted)]/30 p-8 rounded-3xl border border-[var(--border)]">
+            <form onSubmit={onSubmit} className="space-y-6">
+              <div className="grid sm:grid-cols-2 gap-6">
+                <div>
+                  <label htmlFor="name" className="block text-sm font-medium text-[var(--muted-foreground)] mb-2">Name</label>
+                  <input
+                    type="text"
+                    id="name"
+                    required
+                    className="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-4 py-3 text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)] transition-colors"
+                    placeholder="John Doe"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="email" className="block text-sm font-medium text-[var(--muted-foreground)] mb-2">Email</label>
+                  <input
+                    type="email"
+                    id="email"
+                    required
+                    className="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-4 py-3 text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)] transition-colors"
+                    placeholder="john@company.com"
+                  />
+                </div>
+              </div>
+              
+              <div>
+                <label htmlFor="company" className="block text-sm font-medium text-[var(--muted-foreground)] mb-2">Company</label>
+                <input
+                  type="text"
+                  id="company"
+                  className="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-4 py-3 text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)] transition-colors"
+                  placeholder="Your Company Ltd."
+                />
+              </div>
+
+              <div>
+                <label htmlFor="message" className="block text-sm font-medium text-[var(--muted-foreground)] mb-2">Project Description</label>
+                <textarea
+                  id="message"
+                  required
+                  rows={4}
+                  className="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-4 py-3 text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)] transition-colors"
+                  placeholder="Tell us a bit about your project..."
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={status === "loading" || status === "success"}
+                className="w-full bg-[var(--accent)] text-white font-bold py-4 rounded-lg hover:bg-[var(--accent-dark)] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {status === "loading" ? "Sending..." : status === "success" ? "Message Sent!" : "Send Message"}
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </section>
+    </div>
+  );
+}
