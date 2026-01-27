@@ -5,8 +5,8 @@
   /* Light Theme Defaults */
   --background: #ffffff;
   --foreground: #050505;
-  --accent: #dc2626; /* Rich red */
-  --accent-dark: #b91c1c;
+  --accent: #FF0000; /* Pure Red */
+  --accent-dark: #cc0000;
   --muted: #f4f4f5;
   --muted-foreground: #71717a;
   --border: #e4e4e7;
@@ -16,8 +16,8 @@
   :root {
     --background: #050505;
     --foreground: #fafafa;
-    --accent: #dc2626;
-    --accent-dark: #b91c1c;
+    --accent: #FF0000;
+    --accent-dark: #cc0000;
     --muted: #171717;
     --muted-foreground: #a3a3a3;
     --border: #262626;
@@ -28,8 +28,8 @@
 .dark {
   --background: #050505;
   --foreground: #fafafa;
-  --accent: #dc2626;
-  --accent-dark: #b91c1c;
+  --accent: #FF0000;
+  --accent-dark: #cc0000;
   --muted: #171717;
   --muted-foreground: #a3a3a3;
   --border: #262626;

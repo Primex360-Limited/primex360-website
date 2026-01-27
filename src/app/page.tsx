@@ -13,7 +13,8 @@ export default function Home() {
         
         <div className="relative z-10 max-w-5xl mx-auto text-center">
           <h1 className="text-5xl font-bold tracking-tight text-[var(--foreground)] sm:text-7xl">
-            We Build <TextRotator /> <br/>
+            We Build <br />
+            <TextRotator /> <br />
             For Global Enterprises.
           </h1>
           <p className="mt-6 max-w-2xl mx-auto text-lg text-[var(--muted-foreground)] sm:text-xl">
