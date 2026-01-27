@@ -12,7 +12,7 @@ export default function Home() {
         <div className="absolute inset-0 z-0 opacity-20 pointer-events-none bg-[radial-gradient(circle_at_center,_var(--accent)_0%,_transparent_70%)] blur-[100px]" />
         
         <div className="relative z-10 max-w-5xl mx-auto text-center">
-          <h1 className="text-5xl font-bold tracking-tight text-[var(--foreground)] sm:text-7xl">
+          <h1 className="text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl md:text-6xl lg:text-7xl">
             We Build <br />
             <TextRotator /> <br />
             For Global Enterprises.
