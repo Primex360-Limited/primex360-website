@@ -23,22 +23,22 @@
    const d = useCountUpOnMount(99);
    return (
      <div className="grid gap-6 text-center sm:grid-cols-2 md:grid-cols-4 md:text-left">
-       <div className="rounded-2xl border border-white/10 bg-white/5 p-6 text-white dark:bg-white/10 dark:text-black">
-         <div className="text-3xl font-semibold">{a}+</div>
-         <div className="mt-1 text-xs opacity-80">Projects delivered</div>
-       </div>
-       <div className="rounded-2xl border border-white/10 bg-white/5 p-6 text-white dark:bg-white/10 dark:text-black">
-         <div className="text-3xl font-semibold">{b}+</div>
-         <div className="mt-1 text-xs opacity-80">Clients globally</div>
-       </div>
-       <div className="rounded-2xl border border-white/10 bg-white/5 p-6 text-white dark:bg-white/10 dark:text-black">
-         <div className="text-3xl font-semibold">{c}+</div>
-         <div className="mt-1 text-xs opacity-80">Years of innovation</div>
-       </div>
-       <div className="rounded-2xl border border-white/10 bg-white/5 p-6 text-white dark:bg-white/10 dark:text-black">
-         <div className="text-3xl font-semibold">{d}%</div>
-         <div className="mt-1 text-xs opacity-80">Satisfaction rate</div>
-       </div>
-     </div>
+      <div className="rounded-2xl border border-[var(--border)] bg-[var(--muted)]/50 p-6 text-[var(--foreground)]">
+        <div className="text-3xl font-semibold">{a}+</div>
+        <div className="mt-1 text-xs opacity-80">Projects delivered</div>
+      </div>
+      <div className="rounded-2xl border border-[var(--border)] bg-[var(--muted)]/50 p-6 text-[var(--foreground)]">
+        <div className="text-3xl font-semibold">{b}+</div>
+        <div className="mt-1 text-xs opacity-80">Clients globally</div>
+      </div>
+      <div className="rounded-2xl border border-[var(--border)] bg-[var(--muted)]/50 p-6 text-[var(--foreground)]">
+        <div className="text-3xl font-semibold">{c}+</div>
+        <div className="mt-1 text-xs opacity-80">Years of innovation</div>
+      </div>
+      <div className="rounded-2xl border border-[var(--border)] bg-[var(--muted)]/50 p-6 text-[var(--foreground)]">
+        <div className="text-3xl font-semibold">{d}%</div>
+        <div className="mt-1 text-xs opacity-80">Satisfaction rate</div>
+      </div>
+    </div>
    );
  }

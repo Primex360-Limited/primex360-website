@@ -1,64 +1,84 @@
- "use client";
- 
- import Link from "next/link";
- import { useState } from "react";
- 
- export default function Header() {
-   const [open, setOpen] = useState(false);
-   return (
-     <header className="sticky top-0 z-40 w-full border-b border-black/10 bg-white/80 backdrop-blur dark:border-white/15 dark:bg-black/60">
-       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
-         <Link href="/" className="flex items-center gap-2">
-           <span className="text-lg font-semibold tracking-tight">Primex360</span>
-         </Link>
-         <nav className="hidden gap-8 md:flex">
-           <Link href="/solutions" className="text-sm font-medium hover:opacity-80">
-             Solutions
-           </Link>
-           <Link href="/company" className="text-sm font-medium hover:opacity-80">
-             Company
-           </Link>
-           <Link href="/blog" className="text-sm font-medium hover:opacity-80">
-             Blog
-           </Link>
-           <Link href="/contact" className="text-sm font-medium hover:opacity-80">
-             Contact
-           </Link>
-         </nav>
-         <div className="flex items-center gap-3">
-           <Link
-             href="/contact"
-             className="hidden rounded-full bg-black px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-[#383838] dark:bg-white dark:text-black dark:hover:bg-[#e6e6e6] md:inline-flex"
-           >
-             Talk to us
-           </Link>
-           <button
-             aria-label="Toggle menu"
-             className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-black/10 hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/5 md:hidden"
-             onClick={() => setOpen((v) => !v)}
-           >
-             <span className="text-sm">Menu</span>
-           </button>
-         </div>
-       </div>
-       {open && (
-         <div className="border-t border-black/10 bg-white dark:border-white/15 dark:bg-black md:hidden">
-           <div className="mx-auto grid max-w-6xl gap-2 px-4 py-3">
-             <Link href="/solutions" className="rounded-md px-2 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/5" onClick={() => setOpen(false)}>
-               Solutions
-             </Link>
-             <Link href="/company" className="rounded-md px-2 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/5" onClick={() => setOpen(false)}>
-               Company
-             </Link>
-             <Link href="/blog" className="rounded-md px-2 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/5" onClick={() => setOpen(false)}>
-               Blog
-             </Link>
-             <Link href="/contact" className="rounded-md px-2 py-2 text-sm hover:bg-black/5 dark:hover:bg-white/5" onClick={() => setOpen(false)}>
-               Contact
-             </Link>
-           </div>
-         </div>
-       )}
-     </header>
-   );
- }
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import { ThemeToggle } from "@/components/theme-toggle";
+
+export default function Header() {
+  const [open, setOpen] = useState(false);
+
+  const navLinks = [
+    { name: "Solutions", href: "/solutions" },
+    { name: "Services", href: "/services" },
+    { name: "Case Studies", href: "/case-studies" },
+    { name: "About Us", href: "/about" },
+    { name: "Contact", href: "/contact" },
+  ];
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-b border-[var(--border)] bg-[var(--background)]/80 backdrop-blur-md supports-[backdrop-filter]:bg-[var(--background)]/60">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <Link href="/" className="flex items-center gap-2">
+          <span className="text-xl font-bold tracking-tight text-[var(--foreground)]">Primex360</span>
+        </Link>
+        
+        {/* Desktop Nav */}
+        <nav className="hidden md:flex md:gap-8">
+          {navLinks.map((link) => (
+            <Link
+              key={link.name}
+              href={link.href}
+              className="text-sm font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
+            >
+              {link.name}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-4">
+          <ThemeToggle />
+          <Link
+            href="/contact"
+            className="hidden rounded-full bg-[var(--accent)] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-dark)] md:inline-flex"
+          >
+            Get in Touch
+          </Link>
+          
+          <button
+            aria-label="Toggle menu"
+            className="inline-flex items-center justify-center rounded-md p-2 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[var(--foreground)] md:hidden"
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Nav */}
+      {open && (
+        <div className="md:hidden">
+          <div className="space-y-1 px-2 pb-3 pt-2 sm:px-3 bg-[var(--background)] border-b border-[var(--border)]">
+            {navLinks.map((link) => (
+              <Link
+                key={link.name}
+                href={link.href}
+                className="block rounded-md px-3 py-2 text-base font-medium text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                onClick={() => setOpen(false)}
+              >
+                {link.name}
+              </Link>
+            ))}
+            <Link
+                href="/contact"
+                className="block w-full text-center rounded-md bg-[var(--accent)] mt-4 px-3 py-2 text-base font-semibold text-white hover:bg-[var(--accent-dark)]"
+                onClick={() => setOpen(false)}
+              >
+                Get in Touch
+            </Link>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}

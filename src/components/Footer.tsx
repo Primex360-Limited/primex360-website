@@ -1,50 +1,71 @@
- import Link from "next/link";
- 
- export default function Footer() {
-   return (
-     <footer className="border-t border-black/10 bg-white dark:border-white/15 dark:bg-black">
-       <div className="mx-auto max-w-6xl px-4 py-10">
-         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
-           <div className="max-w-sm">
-             <div className="text-lg font-semibold">Primex360</div>
-             <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
-               AI powered enterprise software solutions for modern businesses.
-             </p>
-           </div>
-           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
-             <div>
-               <div className="text-sm font-semibold">Company</div>
-               <ul className="mt-3 space-y-2 text-sm">
-                 <li><Link href="/company" className="hover:opacity-80">About</Link></li>
-                 <li><Link href="/contact" className="hover:opacity-80">Contact</Link></li>
-                 <li><Link href="/blog" className="hover:opacity-80">Blog</Link></li>
-               </ul>
-             </div>
-             <div>
-               <div className="text-sm font-semibold">Solutions</div>
-               <ul className="mt-3 space-y-2 text-sm">
-                 <li><Link href="/solutions" className="hover:opacity-80">ERP</Link></li>
-                 <li><Link href="/solutions" className="hover:opacity-80">Finance</Link></li>
-                 <li><Link href="/solutions" className="hover:opacity-80">Collaboration</Link></li>
-               </ul>
-             </div>
-             <div>
-               <div className="text-sm font-semibold">Legal</div>
-               <ul className="mt-3 space-y-2 text-sm">
-                 <li><Link href="/legal/privacy" className="hover:opacity-80">Privacy</Link></li>
-                 <li><Link href="/legal/terms" className="hover:opacity-80">Terms</Link></li>
-               </ul>
-             </div>
-           </div>
-         </div>
-         <div className="mt-10 flex items-center justify-between text-xs text-zinc-600 dark:text-zinc-400">
-           <div>© {new Date().getFullYear()} Primex360. All rights reserved.</div>
-           <div className="flex gap-4">
-             <Link href="https://twitter.com" className="hover:opacity-80">Twitter</Link>
-             <Link href="https://linkedin.com" className="hover:opacity-80">LinkedIn</Link>
-           </div>
-         </div>
-       </div>
-     </footer>
-   );
- }
+import Link from "next/link";
+
+export default function Footer() {
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <footer className="border-t border-[var(--border)] bg-[var(--background)] text-sm">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-8 lg:flex-row lg:justify-between">
+          <div className="max-w-sm">
+            <Link href="/" className="text-xl font-bold text-[var(--foreground)]">
+              Primex360
+            </Link>
+            <p className="mt-4 text-[var(--muted-foreground)] leading-relaxed">
+              Global software consultancy building premium digital solutions. 
+              We transform ambitious ideas into enterprise-grade reality.
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:gap-12">
+            <div>
+              <h3 className="font-semibold text-[var(--foreground)]">Company</h3>
+              <ul className="mt-4 space-y-2">
+                <li><Link href="/about" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">About Us</Link></li>
+                <li><Link href="/case-studies" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Case Studies</Link></li>
+                <li><Link href="/contact" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Contact</Link></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h3 className="font-semibold text-[var(--foreground)]">Solutions</h3>
+              <ul className="mt-4 space-y-2">
+                <li><Link href="/solutions" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Fintech</Link></li>
+                <li><Link href="/solutions" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">SaaS Platforms</Link></li>
+                <li><Link href="/solutions" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Enterprise Systems</Link></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-semibold text-[var(--foreground)]">Services</h3>
+              <ul className="mt-4 space-y-2">
+                <li><Link href="/services" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Product Design</Link></li>
+                <li><Link href="/services" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Web & Mobile</Link></li>
+                <li><Link href="/services" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Cloud & DevOps</Link></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h3 className="font-semibold text-[var(--foreground)]">Legal</h3>
+              <ul className="mt-4 space-y-2">
+                <li><Link href="/legal/privacy" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Privacy Policy</Link></li>
+                <li><Link href="/legal/terms" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Terms of Service</Link></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[var(--border)] pt-8 sm:flex-row">
+          <p className="text-[var(--muted-foreground)]">
+            &copy; {currentYear} Primex360 Limited. All rights reserved.
+          </p>
+          <div className="flex gap-6">
+            <Link href="#" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Twitter</Link>
+            <Link href="#" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">LinkedIn</Link>
+            <Link href="#" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Instagram</Link>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
