@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -20,7 +21,26 @@ export default function Header() {
     <header className="sticky top-0 z-50 w-full border-b border-[var(--border)] bg-[var(--background)]/80 backdrop-blur-md supports-[backdrop-filter]:bg-[var(--background)]/60">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2">
-          <span className="text-xl font-bold tracking-tight text-[var(--foreground)]">Primex360</span>
+          {/* Light Mode Logo */}
+          <Image 
+            src="/PRIMEX360.svg" 
+            alt="Primex360 Logo" 
+            width={120} 
+            height={58} 
+            className="h-10 w-auto dark:hidden"
+            priority
+            unoptimized
+          />
+          {/* Dark Mode Logo */}
+          <Image 
+            src="/black_Logo.png" 
+            alt="Primex360 Logo" 
+            width={120} 
+            height={58} 
+            className="hidden h-10 w-auto dark:block"
+            priority
+            unoptimized
+          />
         </Link>
         
         {/* Desktop Nav */}

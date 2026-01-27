@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   description:
     "AI powered enterprise software solutions for modern businesses.",
   icons: {
-    icon: [{ url: "/favicon.ico" }],
+    icon: [{ url: "/PRIMEX360.svg" }],
   },
   openGraph: {
     title: "Primex360 — Enterprise Software Solutions",
