@@ -1,13 +1,16 @@
 import Link from "next/link";
 import { ArrowRight, Code, Layers, Globe } from "lucide-react";
 import { TextRotator } from "@/components/TextRotator";
+import { ExpertiseSection } from "@/components/ExpertiseSection";
+import { ClientsSection } from "@/components/ClientsSection";
+import { HowWeBuildSection } from "@/components/HowWeBuildSection";
 
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-[var(--background)]">
       
       {/* 1. Hero Section */}
-      <section className="relative flex flex-col justify-center min-h-screen px-4 py-24 overflow-hidden sm:px-6 lg:px-8">
+      <section className="relative flex flex-col justify-center min-h-[80vh] px-4 pt-24 pb-20 overflow-hidden sm:px-6 lg:px-8">
         {/* Background Noise/Gradient */}
         <div className="absolute inset-0 z-0 opacity-20 pointer-events-none bg-[radial-gradient(circle_at_center,_var(--accent)_0%,_transparent_70%)] blur-[100px]" />
         
@@ -37,18 +40,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. Trust & Credibility Strip */}
-      <section className="py-12 border-y border-[var(--border)] bg-[var(--muted)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 gap-8 md:grid-cols-4 items-center justify-items-center opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
-             {/* Placeholders for logos - using text for now as requested "Logos or placeholders" */}
-             <div className="text-xl font-bold text-[var(--muted-foreground)]">GLOBAL CORP</div>
-             <div className="text-xl font-bold text-[var(--muted-foreground)]">NEXUS TECH</div>
-             <div className="text-xl font-bold text-[var(--muted-foreground)]">VENTURE CAP</div>
-             <div className="text-xl font-bold text-[var(--muted-foreground)]">ENTERPRISE X</div>
-          </div>
-        </div>
-      </section>
+      {/* 2. Clients Section */}
+      <ClientsSection />
 
       {/* 3. What We Do (Solutions Overview) */}
       <section className="py-24 bg-[var(--background)]">
@@ -74,26 +67,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. Services Breakdown */}
-      <section className="py-24 border-t border-[var(--border)]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-           <h2 className="text-3xl font-bold text-[var(--foreground)] sm:text-4xl mb-16">Our Expertise</h2>
-           <div className="space-y-8">
-             {[
-               { name: "Product Design", desc: "User-centric interfaces that drive engagement and retention." },
-               { name: "Web & Mobile Development", desc: "High-performance applications for every device and platform." },
-               { name: "Backend & APIs", desc: "Scalable architecture powering your business logic." },
-               { name: "Cloud & DevOps", desc: "Secure, automated infrastructure for speed and reliability." },
-               { name: "AI & Automation", desc: "Intelligent systems to optimize workflows and decision making." },
-             ].map((service, i) => (
-               <div key={i} className="flex flex-col md:flex-row md:items-center justify-between py-8 border-b border-[var(--border)] group hover:border-[var(--accent)] transition-colors">
-                 <h3 className="text-2xl font-medium text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">{service.name}</h3>
-                 <p className="mt-2 md:mt-0 text-[var(--muted-foreground)] md:max-w-md md:text-right">{service.desc}</p>
-               </div>
-             ))}
-           </div>
-        </div>
-      </section>
+      {/* 4. Services Breakdown (Replaced with ExpertiseSection) */}
+      <ExpertiseSection />
 
       {/* 5. Case Studies Preview */}
       <section className="py-24 bg-[var(--muted)]/30">
@@ -132,22 +107,7 @@ export default function Home() {
       </section>
 
       {/* 6. Process Section */}
-      <section className="py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-           <h2 className="text-3xl font-bold text-[var(--foreground)] text-center mb-16">How We Build</h2>
-           <div className="grid gap-4 md:grid-cols-5 text-center">
-             {["Discovery", "Design", "Build", "Launch", "Scale"].map((step, i) => (
-               <div key={i} className="relative">
-                 <div className="w-12 h-12 mx-auto rounded-full bg-[var(--muted)] flex items-center justify-center text-[var(--foreground)] font-bold mb-4 border border-[var(--border)]">
-                   {i + 1}
-                 </div>
-                 <h3 className="text-lg font-semibold text-[var(--foreground)]">{step}</h3>
-                 {i < 4 && <div className="hidden md:block absolute top-6 left-1/2 w-full h-px bg-[var(--border)] -z-10" />}
-               </div>
-             ))}
-           </div>
-        </div>
-      </section>
+      <HowWeBuildSection />
 
       {/* 7. CTA Section */}
       <section className="py-32 relative overflow-hidden">
