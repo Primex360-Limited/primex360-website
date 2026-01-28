@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Light Theme Defaults */
+  --background: #ffffff;
+  --foreground: #050505;
+  --accent: #FF0000; /* Pure Red */
+  --accent-dark: #cc0000;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --border: #e4e4e7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #050505;
+    --foreground: #fafafa;
+    --accent: #FF0000;
+    --accent-dark: #cc0000;
+    --muted: #171717;
+    --muted-foreground: #a3a3a3;
+    --border: #262626;
+  }
+}
+
+/* Force dark mode styles when .dark class is present (managed by next-themes) */
+.dark {
+  --background: #050505;
+  --foreground: #fafafa;
+  --accent: #FF0000;
+  --accent-dark: #cc0000;
+  --muted: #171717;
+  --muted-foreground: #a3a3a3;
+  --border: #262626;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+.group:hover .animate-marquee {
+  animation-play-state: paused;
+}
