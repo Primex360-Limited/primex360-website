@@ -20,7 +20,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[var(--border)] bg-[var(--background)]/80 backdrop-blur-md supports-[backdrop-filter]:bg-[var(--background)]/60">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2">
+        <Link href="/" className="flex items-center gap-2" aria-label="Primex360 Home">
           {/* Light Mode Logo */}
           <Image 
             src="/PRIMEX360.svg" 
@@ -44,12 +44,12 @@ export default function Header() {
         </Link>
         
         {/* Desktop Nav */}
-        <nav className="hidden md:flex md:gap-8">
+        <nav className="hidden md:flex md:gap-8" aria-label="Main navigation">
           {navLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
-              className="text-sm font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
+              className="text-sm font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:ring-offset-2 rounded"
             >
               {link.name}
             </Link>
@@ -77,13 +77,13 @@ export default function Header() {
 
       {/* Mobile Nav */}
       {open && (
-        <div className="md:hidden">
+        <nav className="md:hidden" aria-label="Mobile navigation">
           <div className="space-y-1 px-2 pb-3 pt-2 sm:px-3 bg-[var(--background)] border-b border-[var(--border)]">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
-                className="block rounded-md px-3 py-2 text-base font-medium text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                className="block rounded-md px-3 py-2 text-base font-medium text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:ring-offset-2"
                 onClick={() => setOpen(false)}
               >
                 {link.name}
@@ -91,13 +91,13 @@ export default function Header() {
             ))}
             <Link
                 href="/contact"
-                className="block w-full text-center rounded-md bg-[var(--accent)] mt-4 px-3 py-2 text-base font-semibold text-white hover:bg-[var(--accent-dark)]"
+                className="block w-full text-center rounded-md bg-[var(--accent)] mt-4 px-3 py-2 text-base font-semibold text-white hover:bg-[var(--accent-dark)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:ring-offset-2"
                 onClick={() => setOpen(false)}
               >
                 Get in Touch
             </Link>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );
