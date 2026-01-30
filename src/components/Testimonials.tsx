@@ -4,30 +4,30 @@ export default function Testimonials() {
    const items = [
      {
        quote:
-         "Primex360 delivered a seamless ERP rollout that transformed our operations.",
-       name: "Sarah Johnson",
-       role: "COO, Apex Manufacturing",
+         "Primex360 built our betting platform with incredible attention to detail. The system handles millions of transactions seamlessly and our user experience has never been better.",
+       name: "Chukwuemeka Okafor",
+       role: "CTO, Betchief.ng",
        rating: 5,
        avatar:
-         "https://images.unsplash.com/photo-1502685104226-ee32379fefbe?q=80&w=256&auto=format&fit=crop",
+         "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3",
      },
      {
        quote:
-         "The team integrated AI into our finance processes with measurable ROI.",
-       name: "Michael Chen",
-       role: "CFO, Horizon Finance",
+         "The real estate management platform Primex360 developed for us has revolutionized how we handle properties. Our team's productivity increased by 40% and client satisfaction is at an all-time high.",
+       name: "Amina Bello",
+       role: "Operations Director, Villanova Realty",
        rating: 5,
        avatar:
-         "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=256&auto=format&fit=crop",
+         "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3",
      },
      {
        quote:
-         "Our collaboration tools improved cross‑team delivery and performance.",
-       name: "Linda Marques",
-       role: "VP Product, NovaTech",
+         "Working with Primex360 transformed our digital infrastructure. Their expertise in fintech solutions helped us scale from startup to market leader. The platform is robust, secure, and user-friendly.",
+       name: "Tunde Adeyemi",
+       role: "Founder & CEO, BetPanda",
        rating: 5,
        avatar:
-         "https://images.unsplash.com/photo-1544725176-7c40e5a2c9f9?q=80&w=256&auto=format&fit=crop",
+         "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3",
      },
    ];
    return (

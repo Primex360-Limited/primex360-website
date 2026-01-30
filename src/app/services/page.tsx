@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Code, Layout, Server, Cloud, Cpu } from "lucide-react";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
 export default function Services() {
   const services = [
@@ -43,36 +44,42 @@ export default function Services() {
   return (
     <div className="bg-[var(--background)] min-h-screen">
        <section className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-         <div className="max-w-3xl">
-           <h1 className="text-4xl font-bold text-[var(--foreground)] sm:text-5xl">Our Expertise.</h1>
-           <p className="mt-6 text-xl text-[var(--muted-foreground)]">
-             We deliver end-to-end software engineering services with a focus on quality, scalability, and business impact.
-           </p>
-         </div>
+         <ScrollReveal>
+           <div className="max-w-3xl">
+             <h1 className="text-4xl font-bold text-[var(--foreground)] sm:text-5xl">Our Expertise.</h1>
+             <p className="mt-6 text-xl text-[var(--muted-foreground)]">
+               We deliver end-to-end software engineering services with a focus on quality, scalability, and business impact.
+             </p>
+           </div>
+         </ScrollReveal>
        </section>
 
        <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pb-24">
          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {services.map((service, i) => (
-              <div key={i} className="flex flex-col p-8 rounded-3xl bg-[var(--muted)]/50 border border-[var(--border)] hover:bg-[var(--muted)] transition-colors">
-                <div className="mb-6">{service.icon}</div>
-                <h3 className="text-2xl font-bold text-[var(--foreground)] mb-4">{service.title}</h3>
-                
-                <div className="flex-1 space-y-6">
-                  <div>
-                    <div className="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider mb-1">What It Is</div>
-                    <p className="text-[var(--muted-foreground)] text-sm">{service.what}</p>
+              <ScrollReveal key={i} delay={i * 0.1}>
+                <div className="flex flex-col p-8 rounded-3xl bg-[var(--muted)]/50 border border-[var(--border)] hover:bg-[var(--muted)] hover:border-[var(--accent)] transition-all hover:-translate-y-1 group">
+                  <div className="mb-6 p-3 bg-[var(--accent)]/10 rounded-xl w-fit group-hover:bg-[var(--accent)]/20 transition-colors">
+                    {service.icon}
                   </div>
-                  <div>
-                    <div className="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider mb-1">Who It&apos;s For</div>
-                    <p className="text-[var(--muted-foreground)] text-sm">{service.who}</p>
-                  </div>
-                  <div>
-                    <div className="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider mb-1">Business Outcome</div>
-                    <p className="text-[var(--foreground)] text-sm font-medium">{service.outcome}</p>
+                  <h3 className="text-2xl font-bold text-[var(--foreground)] mb-4">{service.title}</h3>
+                  
+                  <div className="flex-1 space-y-6">
+                    <div>
+                      <div className="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider mb-1">What It Is</div>
+                      <p className="text-[var(--muted-foreground)] text-sm">{service.what}</p>
+                    </div>
+                    <div>
+                      <div className="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider mb-1">Who It&apos;s For</div>
+                      <p className="text-[var(--muted-foreground)] text-sm">{service.who}</p>
+                    </div>
+                    <div>
+                      <div className="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider mb-1">Business Outcome</div>
+                      <p className="text-[var(--foreground)] text-sm font-medium">{service.outcome}</p>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </ScrollReveal>
             ))}
          </div>
          <div className="mt-16 text-center">

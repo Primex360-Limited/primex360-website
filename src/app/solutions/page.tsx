@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
 export default function Solutions() {
   const solutions = [
@@ -40,43 +41,47 @@ export default function Solutions() {
   return (
     <div className="bg-[var(--background)] min-h-screen">
        <section className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-         <div className="max-w-3xl">
-           <h1 className="text-4xl font-bold text-[var(--foreground)] sm:text-5xl">Strategic Solutions.</h1>
-           <p className="mt-6 text-xl text-[var(--muted-foreground)]">
-             We don&apos;t just write code; we solve complex business problems through technology.
-           </p>
-         </div>
+         <ScrollReveal>
+           <div className="max-w-3xl">
+             <h1 className="text-4xl font-bold text-[var(--foreground)] sm:text-5xl">Strategic Solutions.</h1>
+             <p className="mt-6 text-xl text-[var(--muted-foreground)]">
+               We don&apos;t just write code; we solve complex business problems through technology.
+             </p>
+           </div>
+         </ScrollReveal>
        </section>
 
        <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pb-24">
          <div className="space-y-24">
-           {solutions.map((sol) => (
-             <div key={sol.id} className="grid md:grid-cols-2 gap-12 items-start border-t border-[var(--border)] pt-12">
-               <div>
-                 <h2 className="text-3xl font-bold text-[var(--foreground)] mb-4">{sol.title}</h2>
-                 <p className="text-xl text-[var(--muted-foreground)] mb-8">{sol.desc}</p>
-                 <Link href="/contact" className="inline-flex items-center text-[var(--accent)] hover:text-[var(--foreground)] transition-colors font-medium">
-                   Discuss Your Project <ArrowRight className="ml-2 w-4 h-4" />
-                 </Link>
-               </div>
-               <div className="space-y-8">
-                 <div className="bg-[var(--muted)] p-6 rounded-2xl border border-[var(--border)]">
-                   <h3 className="text-sm font-semibold text-[var(--muted-foreground)] uppercase tracking-wider mb-2">The Challenge</h3>
-                   <p className="text-[var(--foreground)]">{sol.problem}</p>
+           {solutions.map((sol, i) => (
+             <ScrollReveal key={sol.id} delay={i * 0.15}>
+               <div className="grid md:grid-cols-2 gap-12 items-start border-t border-[var(--border)] pt-12 group">
+                 <div>
+                   <h2 className="text-3xl font-bold text-[var(--foreground)] mb-4">{sol.title}</h2>
+                   <p className="text-xl text-[var(--muted-foreground)] mb-8">{sol.desc}</p>
+                   <Link href="/contact" className="inline-flex items-center text-[var(--accent)] hover:text-[var(--foreground)] transition-colors font-medium group-hover:gap-2">
+                     Discuss Your Project <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+                   </Link>
                  </div>
-                 <div className="bg-[var(--muted)] p-6 rounded-2xl border border-[var(--border)]">
-                   <h3 className="text-sm font-semibold text-[var(--muted-foreground)] uppercase tracking-wider mb-2">Our Approach</h3>
-                   <p className="text-[var(--foreground)]">{sol.approach}</p>
-                 </div>
-                 <div className="flex items-start gap-3">
-                   <CheckCircle2 className="w-6 h-6 text-[var(--accent)] shrink-0" />
-                   <div>
-                     <h3 className="text-[var(--foreground)] font-semibold">Value Delivered</h3>
-                     <p className="text-[var(--muted-foreground)] text-sm mt-1">{sol.value}</p>
+                 <div className="space-y-8">
+                   <div className="bg-[var(--muted)] p-6 rounded-2xl border border-[var(--border)] hover:border-[var(--accent)] transition-colors">
+                     <h3 className="text-sm font-semibold text-[var(--muted-foreground)] uppercase tracking-wider mb-2">The Challenge</h3>
+                     <p className="text-[var(--foreground)]">{sol.problem}</p>
+                   </div>
+                   <div className="bg-[var(--muted)] p-6 rounded-2xl border border-[var(--border)] hover:border-[var(--accent)] transition-colors">
+                     <h3 className="text-sm font-semibold text-[var(--muted-foreground)] uppercase tracking-wider mb-2">Our Approach</h3>
+                     <p className="text-[var(--foreground)]">{sol.approach}</p>
+                   </div>
+                   <div className="flex items-start gap-3 p-4 bg-[var(--accent)]/5 rounded-xl border border-[var(--accent)]/20">
+                     <CheckCircle2 className="w-6 h-6 text-[var(--accent)] shrink-0" />
+                     <div>
+                       <h3 className="text-[var(--foreground)] font-semibold">Value Delivered</h3>
+                       <p className="text-[var(--muted-foreground)] text-sm mt-1">{sol.value}</p>
+                     </div>
                    </div>
                  </div>
                </div>
-             </div>
+             </ScrollReveal>
            ))}
          </div>
        </section>

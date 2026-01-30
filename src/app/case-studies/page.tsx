@@ -1,5 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, BarChart3, TrendingUp, Users } from "lucide-react";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
 export default function CaseStudies() {
   const cases = [
@@ -46,37 +48,45 @@ export default function CaseStudies() {
        <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pb-24">
          <div className="space-y-12">
             {cases.map((study, i) => (
-              <div key={i} className="group grid md:grid-cols-2 gap-8 p-8 rounded-3xl bg-[var(--muted)]/30 border border-[var(--border)] hover:border-[var(--accent)] transition-all">
-                <div className="flex flex-col justify-between">
-                  <div>
-                    <div className="text-xs font-bold tracking-wider text-[var(--accent)] uppercase mb-2">{study.industry}</div>
-                    <h2 className="text-3xl font-bold text-[var(--foreground)] mb-6">{study.title}</h2>
-                    <div className="space-y-4">
-                      <div>
-                        <h3 className="text-sm font-semibold text-[var(--muted-foreground)] uppercase tracking-wider mb-1">Challenge</h3>
-                        <p className="text-[var(--foreground)]/80">{study.challenge}</p>
-                      </div>
-                      <div>
-                        <h3 className="text-sm font-semibold text-[var(--muted-foreground)] uppercase tracking-wider mb-1">Solution</h3>
-                        <p className="text-[var(--foreground)]/80">{study.solution}</p>
+              <ScrollReveal key={i} delay={i * 0.1}>
+                <div className="group grid md:grid-cols-2 gap-8 p-8 rounded-3xl bg-[var(--muted)]/30 border border-[var(--border)] hover:border-[var(--accent)] transition-all">
+                  <div className="flex flex-col justify-between">
+                    <div>
+                      <div className="text-xs font-bold tracking-wider text-[var(--accent)] uppercase mb-2">{study.industry}</div>
+                      <h2 className="text-3xl font-bold text-[var(--foreground)] mb-6">{study.title}</h2>
+                      <div className="space-y-4">
+                        <div>
+                          <h3 className="text-sm font-semibold text-[var(--muted-foreground)] uppercase tracking-wider mb-1">Challenge</h3>
+                          <p className="text-[var(--foreground)]/80">{study.challenge}</p>
+                        </div>
+                        <div>
+                          <h3 className="text-sm font-semibold text-[var(--muted-foreground)] uppercase tracking-wider mb-1">Solution</h3>
+                          <p className="text-[var(--foreground)]/80">{study.solution}</p>
+                        </div>
                       </div>
                     </div>
+                    <div className="mt-8">
+                       <Link href="#" className="inline-flex items-center text-[var(--foreground)] font-medium group-hover:text-[var(--accent)] transition-colors">
+                         Read Full Case Study <ArrowRight className="ml-2 w-4 h-4" />
+                       </Link>
+                    </div>
                   </div>
-                  <div className="mt-8">
-                     <Link href="#" className="inline-flex items-center text-[var(--foreground)] font-medium group-hover:text-[var(--accent)] transition-colors">
-                       Read Full Case Study <ArrowRight className="ml-2 w-4 h-4" />
-                     </Link>
+                  
+                  <div className="relative bg-[var(--card)] rounded-2xl p-8 flex flex-col items-center justify-center text-center border border-[var(--border)] overflow-hidden">
+                    {/* Background Pattern */}
+                    <div className="absolute inset-0 opacity-5">
+                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--accent)_0%,_transparent_70%)] blur-3xl" />
+                    </div>
+                    <div className="relative z-10">
+                      <div className="p-4 bg-[var(--accent)]/10 rounded-full mb-4 inline-flex">
+                        {study.icon}
+                      </div>
+                      <div className="text-4xl font-bold text-[var(--foreground)] mb-2">{study.metric}</div>
+                      <div className="text-[var(--muted-foreground)] text-sm">{study.result}</div>
+                    </div>
                   </div>
                 </div>
-                
-                <div className="bg-[var(--card)] rounded-2xl p-8 flex flex-col items-center justify-center text-center border border-[var(--border)]">
-                  <div className="p-4 bg-[var(--accent)]/10 rounded-full mb-4">
-                    {study.icon}
-                  </div>
-                  <div className="text-4xl font-bold text-[var(--foreground)] mb-2">{study.result.split(',')[0]}</div>
-                  <div className="text-[var(--muted-foreground)] text-sm">{study.result.split(',').slice(1).join(',')}</div>
-                </div>
-              </div>
+              </ScrollReveal>
             ))}
          </div>
        </section>

@@ -78,7 +78,7 @@ export default function Footer() {
           <div className="flex gap-6">
             <Link href="#" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Twitter</Link>
             <Link href="#" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">LinkedIn</Link>
-            <Link href="#" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Instagram</Link>
+            <Link href="https://www.instagram.com/primex.3.6.0?igsh=bGdueHRhdXRiaTM5" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Instagram</Link>
           </div>
         </div>
       </div>

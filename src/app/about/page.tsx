@@ -1,16 +1,19 @@
 import { CheckCircle } from "lucide-react";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
 export default function About() {
   return (
     <div className="bg-[var(--background)] min-h-screen">
        {/* Hero */}
        <section className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-         <div className="max-w-3xl">
-           <h1 className="text-4xl font-bold text-[var(--foreground)] sm:text-5xl">We Are Primex360.</h1>
-           <p className="mt-6 text-xl text-[var(--muted-foreground)]">
-             A collective of senior engineers, designers, and strategists dedicated to building the next generation of enterprise software.
-           </p>
-         </div>
+         <ScrollReveal>
+           <div className="max-w-3xl">
+             <h1 className="text-4xl font-bold text-[var(--foreground)] sm:text-5xl">We Are Primex360.</h1>
+             <p className="mt-6 text-xl text-[var(--muted-foreground)]">
+               A collective of senior engineers, designers, and strategists dedicated to building the next generation of enterprise software.
+             </p>
+           </div>
+         </ScrollReveal>
        </section>
 
        {/* Mission */}
@@ -35,17 +38,21 @@ export default function About() {
 
        {/* Values */}
        <section className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-         <h2 className="text-3xl font-bold text-[var(--foreground)] mb-16 text-center">Our Core Values</h2>
+         <ScrollReveal>
+           <h2 className="text-3xl font-bold text-[var(--foreground)] mb-16 text-center">Our Core Values</h2>
+         </ScrollReveal>
          <div className="grid md:grid-cols-3 gap-8">
            {[
              { title: "Excellence by Default", desc: "We don't cut corners. Every line of code and pixel is crafted with precision and intent." },
              { title: "Radical Transparency", desc: "No hidden costs, no jargon. We build trust through open communication and clear expectations." },
              { title: "Long-Term Vision", desc: "We build for the future. Our solutions are designed to scale and evolve with your business." }
            ].map((val, i) => (
-             <div key={i} className="p-8 rounded-3xl bg-[var(--muted)]/30 border border-[var(--border)]">
-               <h3 className="text-xl font-bold text-[var(--foreground)] mb-4">{val.title}</h3>
-               <p className="text-[var(--muted-foreground)]">{val.desc}</p>
-             </div>
+             <ScrollReveal key={i} delay={i * 0.1}>
+               <div className="p-8 rounded-3xl bg-[var(--muted)]/30 border border-[var(--border)]">
+                 <h3 className="text-xl font-bold text-[var(--foreground)] mb-4">{val.title}</h3>
+                 <p className="text-[var(--muted-foreground)]">{val.desc}</p>
+               </div>
+             </ScrollReveal>
            ))}
          </div>
        </section>
