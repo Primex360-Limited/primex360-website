@@ -2,15 +2,48 @@
 
 import { useState } from "react";
 import { Mail, MapPin, Phone } from "lucide-react";
+import { useToast } from "@/components/Toast";
 
 export default function Contact() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const { showToast } = useToast();
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setStatus("loading");
-    // Simulate API call
-    setTimeout(() => setStatus("success"), 1500);
+
+    try {
+      const formData = new FormData(e.currentTarget);
+      const data = {
+        name: formData.get("name"),
+        email: formData.get("email"),
+        company: formData.get("company"),
+        message: formData.get("message"),
+      };
+
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to send message");
+      }
+
+      setStatus("success");
+      showToast("Message sent successfully! We'll get back to you soon.", "success");
+      (e.target as HTMLFormElement).reset();
+    } catch (error) {
+      console.error(error);
+      setStatus("error");
+      showToast("Failed to send message. Please try again or email us directly.", "error");
+    } finally {
+      // Reset status after 3 seconds
+      setTimeout(() => setStatus("idle"), 3000);
+    }
   }
 
   return (
@@ -30,7 +63,7 @@ export default function Contact() {
                 <Mail className="w-6 h-6 text-[var(--accent)] mt-1" />
                 <div>
                   <h3 className="text-[var(--foreground)] font-medium">Email Us</h3>
-                  <p className="text-[var(--muted-foreground)]">hello@primex360.com</p>
+                  <p className="text-[var(--muted-foreground)]">info@primex360.com</p>
                   <p className="text-xs text-[var(--muted-foreground)]/80 mt-1">We&apos;ll get back to you within 24 hours.</p>
                 </div>
               </div>
@@ -38,14 +71,14 @@ export default function Contact() {
                 <MapPin className="w-6 h-6 text-[var(--accent)] mt-1" />
                 <div>
                   <h3 className="text-[var(--foreground)] font-medium">Visit Us</h3>
-                  <p className="text-[var(--muted-foreground)]">123 Tech Boulevard, Silicon Valley, CA</p>
+                  <p className="text-[var(--muted-foreground)]">16b Adeleke Adedoyin street, VI, Lagos</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
                 <Phone className="w-6 h-6 text-[var(--accent)] mt-1" />
                 <div>
                   <h3 className="text-[var(--foreground)] font-medium">Call Us</h3>
-                  <p className="text-[var(--muted-foreground)]">+1 (555) 123-4567</p>
+                  <p className="text-[var(--muted-foreground)]">09160010269</p>
                   <p className="text-xs text-[var(--muted-foreground)]/80 mt-1">Mon-Fri from 9am to 6pm EST.</p>
                 </div>
               </div>
@@ -61,6 +94,7 @@ export default function Contact() {
                   <input
                     type="text"
                     id="name"
+                    name="name"
                     required
                     className="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-4 py-3 text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)] transition-colors"
                     placeholder="John Doe"
@@ -92,6 +126,7 @@ export default function Contact() {
                 <label htmlFor="message" className="block text-sm font-medium text-[var(--muted-foreground)] mb-2">Project Description</label>
                 <textarea
                   id="message"
+                  name="message"
                   required
                   rows={4}
                   className="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-4 py-3 text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)] transition-colors"

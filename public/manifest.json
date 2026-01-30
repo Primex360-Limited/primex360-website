@@ -1,0 +1,42 @@
+{
+  "name": "Primex360 — Enterprise Software Solutions",
+  "short_name": "Primex360",
+  "description": "AI powered enterprise software solutions for modern businesses.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#FF0000",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/PRIMEX360.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/black_Logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["business", "productivity", "technology"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "Contact Us",
+      "short_name": "Contact",
+      "description": "Get in touch with Primex360",
+      "url": "/contact",
+      "icons": [{ "src": "/PRIMEX360.svg", "sizes": "96x96" }]
+    },
+    {
+      "name": "Case Studies",
+      "short_name": "Cases",
+      "description": "View our proven results",
+      "url": "/case-studies",
+      "icons": [{ "src": "/PRIMEX360.svg", "sizes": "96x96" }]
+    }
+  ]
+}
