@@ -46,18 +46,18 @@ export default function Footer() {
             <div>
               <h3 className="font-semibold text-[var(--foreground)]">Solutions</h3>
               <ul className="mt-4 space-y-2">
-                <li><Link href="/solutions" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Fintech</Link></li>
-                <li><Link href="/solutions" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">SaaS Platforms</Link></li>
-                <li><Link href="/solutions" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Enterprise Systems</Link></li>
+                <li><Link href="/solutions/identity-verification" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Identity Verification</Link></li>
+                <li><Link href="/solutions/communication-messaging" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Communication Systems</Link></li>
+                <li><Link href="/solutions" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Fintech Solutions</Link></li>
               </ul>
             </div>
 
             <div>
               <h3 className="font-semibold text-[var(--foreground)]">Services</h3>
               <ul className="mt-4 space-y-2">
-                <li><Link href="/services" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Product Design</Link></li>
-                <li><Link href="/services" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Web & Mobile</Link></li>
-                <li><Link href="/services" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Cloud & DevOps</Link></li>
+                <li><Link href="/services/ai-automation" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">AI & Automation</Link></li>
+                <li><Link href="/services/product-design" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Product Design</Link></li>
+                <li><Link href="/services/platform-infrastructure-engineering" className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors">Platform Engineering</Link></li>
               </ul>
             </div>
             

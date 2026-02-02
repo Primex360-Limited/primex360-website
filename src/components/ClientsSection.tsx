@@ -15,11 +15,9 @@ const companies = [
 
 export function ClientsSection() {
   return (
-    <section className="py-16 border-b border-[var(--border)] bg-[var(--muted)]/30 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 text-center">
-        <h2 className="text-sm font-semibold tracking-wider text-[var(--accent)] uppercase mb-3">
-            Our Partners & Clients
-          </h2>
+    <section className="py-8 border-b border-[var(--border)] bg-[var(--muted)]/30 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center">
+        
         <h3 className="text-2xl font-bold text-[var(--foreground)] mb-4">
           Trusted by Leading Companies
         </h3>
