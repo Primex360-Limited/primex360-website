@@ -2,8 +2,36 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
+interface Solution {
+  id: string;
+  title: string;
+  desc: string;
+  problem: string;
+  approach: string;
+  value: string;
+  href?: string;
+}
+
 export default function Solutions() {
-  const solutions = [
+  const solutions: Solution[] = [
+    {
+      id: "identity",
+      title: "Identity & Verification",
+      desc: "Secure onboarding, authentication, and compliance workflows.",
+      problem: "Identity fraud and regulatory non-compliance cost businesses millions annually.",
+      approach: "Robust identity management with MFA, biometric verification, and KYC/KYB integration.",
+      value: "Fraud prevention, GDPR/HIPAA compliance, and frictionless user onboarding.",
+      href: "/solutions/identity-verification"
+    },
+    {
+      id: "communication",
+      title: "Communication Systems",
+      desc: "Reliable communication across SMS, Email, WhatsApp, and notification channels.",
+      problem: "Fragmented communication channels lead to poor user engagement and missed critical alerts.",
+      approach: "Unified messaging API integrating SMS, Email, WhatsApp, and push notifications.",
+      value: "Higher engagement rates and instant, reliable delivery of critical information.",
+      href: "/solutions/communication-messaging"
+    },
     {
       id: "fintech",
       title: "Fintech",
@@ -59,9 +87,9 @@ export default function Solutions() {
                  <div>
                    <h2 className="text-3xl font-bold text-[var(--foreground)] mb-4">{sol.title}</h2>
                    <p className="text-xl text-[var(--muted-foreground)] mb-8">{sol.desc}</p>
-                   <Link href="/contact" className="inline-flex items-center text-[var(--accent)] hover:text-[var(--foreground)] transition-colors font-medium group-hover:gap-2">
-                     Discuss Your Project <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
-                   </Link>
+                   <Link href={sol.href || "/contact"} className="inline-flex items-center text-[var(--accent)] hover:text-[var(--foreground)] transition-colors font-medium group-hover:gap-2">
+                    {sol.href ? "Learn More" : "Discuss Your Project"} <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </Link>
                  </div>
                  <div className="space-y-8">
                    <div className="bg-[var(--muted)] p-6 rounded-2xl border border-[var(--border)] hover:border-[var(--accent)] transition-colors">

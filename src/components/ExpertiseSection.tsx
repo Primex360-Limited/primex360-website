@@ -1,41 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Code, Cpu, Globe, Layers, Server, Box } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
-const services = [
-  {
-    title: "Backend & API Architecture",
-    description: "Scalable, high-concurrency systems powering your business logic.",
-    icon: Server,
-  },
-  {
-    title: "Web & Mobile Development",
-    description: "High-performance applications for every device and platform.",
-    icon: Globe,
-  },
-  {
-    title: "Product Design",
-    description: "User-centric interfaces that drive engagement and retention.",
-    icon: Layers,
-  },
-  {
-    title: "AI & Automation",
-    description: "Intelligent systems to optimize workflows and decision making.",
-    icon: Cpu,
-  },
-  {
-    title: "Cloud & DevOps",
-    description: "Secure, automated infrastructure for speed and reliability.",
-    icon: Code,
-  },
-  {
-    title: "Custom Software Products",
-    description: "Building marketplace products like Authemtify (OTP SaaS) and other upcoming innovations.",
-    icon: Box,
-  },
-];
+import { servicesData } from "@/lib/services";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -54,21 +24,22 @@ const itemVariants = {
     y: 0,
     transition: {
       duration: 0.5,
-      ease: "easeOut",
     },
   },
 };
 
 export function ExpertiseSection() {
   return (
-    <section className="py-32 border-t border-[var(--border)] bg-[var(--background)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-32 border-t border-[var(--border)] bg-[var(--background)] relative overflow-hidden">
+      
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-3xl mb-20">
           <h2 className="text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl">
-            Our Expertise
+            What We Build and Deliver
           </h2>
           <p className="mt-4 text-xl text-[var(--muted-foreground)]">
-            We deliver end-to-end software engineering services with a focus on quality, scalability, and business impact.
+            Our work spans multiple industries and use cases. We help organizations design and implement systems that improve customer experience, business operations, and platform scalability.
           </p>
         </div>
 
@@ -79,22 +50,27 @@ export function ExpertiseSection() {
           viewport={{ once: true, margin: "-100px" }}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
-          {services.map((service, index) => (
-            <motion.div
-              key={service.title}
-              variants={itemVariants as any}
-              className="group relative p-8 rounded-2xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--accent)] transition-colors duration-300"
+          {servicesData.map((service, index) => (
+            <Link 
+              href={`/services/${service.slug}`} 
+              key={service.slug}
+              className="block h-full"
             >
-              <div className="mb-6 inline-flex items-center justify-center w-12 h-12 rounded-lg bg-[var(--muted)] text-[var(--foreground)] group-hover:bg-[var(--accent)] group-hover:text-white transition-colors duration-300">
-                <service.icon className="w-6 h-6" strokeWidth={1.5} />
-              </div>
-              <h3 className="text-xl font-semibold text-[var(--foreground)] mb-3">
-                {service.title}
-              </h3>
-              <p className="text-[var(--muted-foreground)] leading-relaxed">
-                {service.description}
-              </p>
-            </motion.div>
+              <motion.div
+                variants={itemVariants as any}
+                className="group relative p-8 rounded-2xl border border-[var(--border)] bg-[var(--background)] hover:border-[var(--accent)] hover:shadow-2xl hover:shadow-[var(--accent)]/10 transition-all duration-300 h-full hover:-translate-y-1"
+              >
+                <div className="mb-6 inline-flex items-center justify-center w-12 h-12 rounded-lg bg-[var(--muted)] text-[var(--foreground)] group-hover:bg-[var(--accent)] group-hover:text-white transition-colors duration-300">
+                  <service.icon className="w-6 h-6" strokeWidth={1.5} />
+                </div>
+                <h3 className="text-xl font-semibold text-[var(--foreground)] mb-3">
+                  {service.title}
+                </h3>
+                <p className="text-[var(--muted-foreground)] leading-relaxed">
+                  {service.shortDescription}
+                </p>
+              </motion.div>
+            </Link>
           ))}
         </motion.div>
 
