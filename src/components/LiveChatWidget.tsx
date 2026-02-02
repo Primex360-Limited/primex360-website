@@ -32,8 +32,8 @@ export function LiveChatWidget() {
     setTimeout(() => {
       const responses = [
         "Thanks for your message! Our team will get back to you shortly. In the meantime, feel free to explore our case studies or schedule a consultation.",
-        "Great question! We'd love to discuss your project. You can reach us at info@primex360.com or fill out our contact form for a detailed response.",
-        "I'm here to help! For immediate assistance, please contact our team at info@primex360.com. We typically respond within 24 hours.",
+        "Great question! We'd love to discuss your project. You can reach us at info@primex360.com or call 09160010269, or fill out our contact form for a detailed response.",
+        "I'm here to help! For immediate assistance, please contact our team at info@primex360.com or call 09160010269. We typically respond within 24 hours.",
       ];
       const botResponse = {
         text: responses[Math.floor(Math.random() * responses.length)],

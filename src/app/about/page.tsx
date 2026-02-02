@@ -1,78 +1,240 @@
-import { CheckCircle } from "lucide-react";
+
+import Image from "next/image";
+import Link from "next/link";
+import { 
+  ArrowRight, 
+  CheckCircle2, 
+  Layers, 
+  TrendingUp, 
+  BookOpen, 
+  Users, 
+  Rocket, 
+  Building2, 
+  Layout, 
+  ShieldCheck,
+  Target,
+  Lightbulb
+} from "lucide-react";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
 export default function About() {
   return (
     <div className="bg-[var(--background)] min-h-screen">
-       {/* Hero */}
-       <section className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-         <ScrollReveal>
-           <div className="max-w-3xl">
-             <h1 className="text-4xl font-bold text-[var(--foreground)] sm:text-5xl">We Are Primex360.</h1>
-             <p className="mt-6 text-xl text-[var(--muted-foreground)]">
-               A collective of senior engineers, designers, and strategists dedicated to building the next generation of enterprise software.
-             </p>
-           </div>
-         </ScrollReveal>
-       </section>
+       {/* 1. Page Header */}
+       <section className="relative py-32 px-4 sm:px-6 lg:px-8 overflow-hidden">
+         {/* Background Image */}
+         <div className="absolute inset-0 z-0 opacity-10 dark:opacity-20 pointer-events-none">
+            <Image
+              src="/hero-bg-mountains.jpg"
+              alt="Background"
+              fill
+              className="object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-[var(--background)] via-transparent to-[var(--background)]" />
+         </div>
 
-       {/* Mission */}
-       <section className="py-12 border-y border-[var(--border)] bg-[var(--muted)]/20">
-         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-           <div className="grid md:grid-cols-2 gap-12 items-center">
-             <div>
-               <h2 className="text-2xl font-bold text-[var(--foreground)] mb-4">Our Mission</h2>
-               <p className="text-[var(--muted-foreground)] text-lg leading-relaxed">
-                 To empower global organizations with software that is not just functional, but transformative. We believe in code that scales, design that inspires, and partnerships that last.
-               </p>
-             </div>
-             <div>
-                <h2 className="text-2xl font-bold text-[var(--foreground)] mb-4">Why We Exist</h2>
-                <p className="text-[var(--muted-foreground)] text-lg leading-relaxed">
-                  The software industry is plagued by short-term thinking and technical debt. We exist to set a new standard for engineering excellence and strategic foresight.
-                </p>
-             </div>
-           </div>
+         <div className="max-w-4xl mx-auto text-center relative z-10">
+           <ScrollReveal>
+             <h1 className="text-4xl font-bold text-[var(--foreground)] sm:text-5xl md:text-6xl mb-6">
+               About Primex 360
+             </h1>
+             <p className="text-xl md:text-2xl text-[var(--muted-foreground)] leading-relaxed">
+               We build technology solutions that help businesses grow, operate efficiently, and scale confidently.
+             </p>
+           </ScrollReveal>
          </div>
        </section>
 
-       {/* Values */}
-       <section className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-         <ScrollReveal>
-           <h2 className="text-3xl font-bold text-[var(--foreground)] mb-16 text-center">Our Core Values</h2>
-         </ScrollReveal>
-         <div className="grid md:grid-cols-3 gap-8">
-           {[
-             { title: "Excellence by Default", desc: "We don't cut corners. Every line of code and pixel is crafted with precision and intent." },
-             { title: "Radical Transparency", desc: "No hidden costs, no jargon. We build trust through open communication and clear expectations." },
-             { title: "Long-Term Vision", desc: "We build for the future. Our solutions are designed to scale and evolve with your business." }
-           ].map((val, i) => (
-             <ScrollReveal key={i} delay={i * 0.1}>
-               <div className="p-8 rounded-3xl bg-[var(--muted)]/30 border border-[var(--border)]">
-                 <h3 className="text-xl font-bold text-[var(--foreground)] mb-4">{val.title}</h3>
-                 <p className="text-[var(--muted-foreground)]">{val.desc}</p>
+       {/* 2. Our Story */}
+       <section className="py-24 border-t border-[var(--border)] bg-[var(--background)]">
+         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+           <div className="grid lg:grid-cols-2 gap-16 items-center">
+             <ScrollReveal>
+               <div>
+                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] text-sm font-medium mb-6">
+                    <span>OUR STORY</span>
+                 </div>
+                 <h2 className="text-3xl font-bold text-[var(--foreground)] sm:text-4xl mb-6">
+                   Who We Are
+                 </h2>
+                 <div className="space-y-6 text-lg text-[var(--muted-foreground)]">
+                   <p>
+                     Primex 360 is a technology solutions company focused on building scalable digital products, infrastructure systems, and business platforms for organizations across industries.
+                   </p>
+                   <p>
+                     We partner with businesses to solve complex challenges through strong engineering, product thinking, and reliable execution.
+                   </p>
+                   <p>
+                     Our work spans customer-facing applications, backend architecture, identity systems, communication infrastructure, and operational tools, all designed to meet modern business needs.
+                   </p>
+                 </div>
                </div>
              </ScrollReveal>
-           ))}
+
+             <ScrollReveal delay={0.2}>
+               <div className="relative h-[500px] rounded-2xl overflow-hidden shadow-2xl border border-[var(--border)]">
+                 <Image
+                   src="/hero-bg-laptop.jpg"
+                   alt="Primex 360 Team"
+                   fill
+                   className="object-cover"
+                 />
+                 <div className="absolute inset-0 bg-black/10" />
+               </div>
+             </ScrollReveal>
+           </div>
          </div>
        </section>
 
-       {/* Philosophy */}
-       <section className="py-24 border-t border-[var(--border)]">
-         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-3xl font-bold text-[var(--foreground)] mb-8">Our Philosophy</h2>
-            <p className="max-w-3xl mx-auto text-xl text-[var(--muted-foreground)] mb-12">
-              We don&apos;t just hire employees; we curate a team of craftsmen. Our engineers and designers are leaders in their fields, driven by a passion for quality and innovation.
-            </p>
-            <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
-              {["Senior Talent Only", "Agile Methodology", "User-Centric Design", "Enterprise Security"].map((item, i) => (
-                <div key={i} className="flex items-center justify-center gap-2 p-4 rounded-full bg-[var(--muted)]/50 border border-[var(--border)] text-[var(--foreground)] font-medium">
-                  <CheckCircle className="w-5 h-5 text-[var(--accent)]" />
-                  {item}
-                </div>
-              ))}
-            </div>
+       {/* 3. Mission & Vision */}
+       <section className="py-24 bg-[var(--muted)]/20 border-y border-[var(--border)]">
+         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+           <div className="grid md:grid-cols-2 gap-8">
+             {/* Mission */}
+             <ScrollReveal>
+               <div className="h-full p-10 rounded-3xl bg-[var(--background)] border border-[var(--border)] shadow-sm hover:border-[var(--accent)] transition-all duration-300">
+                 <div className="w-14 h-14 rounded-2xl bg-[var(--accent)]/10 text-[var(--accent)] flex items-center justify-center mb-6">
+                   <Target className="w-8 h-8" />
+                 </div>
+                 <h2 className="text-2xl font-bold text-[var(--foreground)] mb-4">Our Mission</h2>
+                 <p className="text-lg text-[var(--muted-foreground)] leading-relaxed">
+                   To empower businesses with technology solutions that are scalable, secure, and built for real-world growth.
+                 </p>
+               </div>
+             </ScrollReveal>
+
+             {/* Vision */}
+             <ScrollReveal delay={0.2}>
+               <div className="h-full p-10 rounded-3xl bg-[var(--background)] border border-[var(--border)] shadow-sm hover:border-[var(--accent)] transition-all duration-300">
+                 <div className="w-14 h-14 rounded-2xl bg-[var(--accent)]/10 text-[var(--accent)] flex items-center justify-center mb-6">
+                   <Lightbulb className="w-8 h-8" />
+                 </div>
+                 <h2 className="text-2xl font-bold text-[var(--foreground)] mb-4">Our Vision</h2>
+                 <p className="text-lg text-[var(--muted-foreground)] leading-relaxed">
+                   To become a trusted technology partner for businesses across Africa and beyond, delivering platforms and systems that enable innovation, compliance, and operational excellence.
+                 </p>
+               </div>
+             </ScrollReveal>
+           </div>
          </div>
+       </section>
+
+       {/* 4. What Makes Us Different */}
+       <section className="py-24 bg-[var(--background)]">
+         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+           <ScrollReveal>
+             <div className="max-w-3xl mx-auto text-center mb-16">
+               <h2 className="text-3xl font-bold text-[var(--foreground)] sm:text-4xl mb-6">
+                 What Sets Us Apart
+               </h2>
+               <p className="text-xl text-[var(--muted-foreground)]">
+                 At Primex 360, we don’t believe technology should be complicated, fragmented, or unreliable. We bring structure, clarity, and accountability to every project.
+               </p>
+             </div>
+           </ScrollReveal>
+
+           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+             {[
+               { icon: Layers, title: "Modular & Scalable Engineering" },
+               { icon: Building2, title: "Industry-Adaptable Solutions" },
+               { icon: BookOpen, title: "Clear Documentation & Delivery" },
+               { icon: TrendingUp, title: "Long-Term Thinking Beyond MVPs" },
+               { icon: Users, title: "Strong Collaboration with Clients" },
+               { icon: CheckCircle2, title: "Reliable & Accountable Execution" }
+             ].map((item, i) => (
+               <ScrollReveal key={i} delay={i * 0.1}>
+                 <div className="flex items-center gap-4 p-6 rounded-2xl bg-[var(--muted)]/30 border border-[var(--border)] hover:bg-[var(--muted)]/50 transition-all">
+                   <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-[var(--background)] text-[var(--accent)] flex items-center justify-center border border-[var(--border)]">
+                     <item.icon className="w-6 h-6" />
+                   </div>
+                   <h3 className="text-lg font-semibold text-[var(--foreground)]">{item.title}</h3>
+                 </div>
+               </ScrollReveal>
+             ))}
+           </div>
+         </div>
+       </section>
+
+       {/* 5. Who We Work With */}
+       <section className="py-24 border-t border-[var(--border)] bg-[var(--muted)]/10">
+         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+           <div className="grid lg:grid-cols-2 gap-16 items-center">
+              <ScrollReveal>
+                <div className="relative h-[400px] lg:h-[500px] rounded-2xl overflow-hidden shadow-xl border border-[var(--border)]">
+                   <div className="absolute inset-0 bg-gradient-to-tr from-[var(--accent)]/20 to-transparent z-10" />
+                   <Image
+                     src="/hero-bg-code.jpg"
+                     alt="Technology Partnership"
+                     fill
+                     className="object-cover"
+                   />
+                </div>
+              </ScrollReveal>
+
+              <ScrollReveal delay={0.2}>
+                <div>
+                   <h2 className="text-3xl font-bold text-[var(--foreground)] sm:text-4xl mb-8">
+                     Who We Support
+                   </h2>
+                   <div className="space-y-6">
+                     {[
+                       { icon: Rocket, title: "Startups", desc: "Launching new digital products with speed and scalability." },
+                       { icon: Building2, title: "Enterprises", desc: "Modernizing legacy systems for efficiency and growth." },
+                       { icon: Layout, title: "Platform Builders", desc: "Businesses building platforms for customers and partners." },
+                       { icon: ShieldCheck, title: "Security-First Orgs", desc: "Organizations requiring secure onboarding and compliance." }
+                     ].map((item, i) => (
+                       <div key={i} className="flex gap-4">
+                         <div className="flex-shrink-0 mt-1">
+                           <div className="w-10 h-10 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] flex items-center justify-center">
+                             <item.icon className="w-5 h-5" />
+                           </div>
+                         </div>
+                         <div>
+                           <h3 className="text-xl font-bold text-[var(--foreground)]">{item.title}</h3>
+                           <p className="text-[var(--muted-foreground)]">{item.desc}</p>
+                         </div>
+                       </div>
+                     ))}
+                   </div>
+                   
+                   <div className="mt-10 p-6 rounded-2xl bg-[var(--background)] border border-[var(--border)] shadow-sm">
+                     <p className="text-lg font-medium text-[var(--foreground)] text-center">
+                       "We are industry-neutral and solution-driven."
+                     </p>
+                   </div>
+                </div>
+              </ScrollReveal>
+           </div>
+         </div>
+       </section>
+
+       {/* 6. Closing CTA */}
+       <section className="relative py-32 overflow-hidden">
+          {/* Background Image */}
+          <div className="absolute inset-0 z-0">
+             <Image
+               src="/hero-bg-cyber.jpg"
+               alt="Background"
+               fill
+               className="object-cover opacity-20 dark:opacity-40"
+             />
+             <div className="absolute inset-0 bg-[var(--accent)]/5 mix-blend-overlay" />
+             <div className="absolute inset-0 bg-gradient-to-t from-[var(--background)] via-[var(--background)]/80 to-[var(--background)]/90" />
+          </div>
+          
+          <div className="relative z-10 max-w-4xl mx-auto text-center px-4">
+            <ScrollReveal>
+              <h2 className="text-4xl font-bold text-[var(--foreground)] sm:text-5xl mb-8">
+                Let’s build technology that works, and scales.
+              </h2>
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white transition-all rounded-full bg-[var(--accent)] hover:bg-[var(--accent-dark)] shadow-lg hover:shadow-xl hover:-translate-y-0.5"
+              >
+                Talk to Primex 360 <ArrowRight className="ml-2 w-5 h-5" />
+              </Link>
+            </ScrollReveal>
+          </div>
        </section>
     </div>
   );
