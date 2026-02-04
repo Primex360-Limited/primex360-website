@@ -6,7 +6,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-[var(--border)] bg-[var(--background)] text-sm">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl container-padding py-12 lg:py-16">
         <div className="flex flex-col gap-8 lg:flex-row lg:justify-between">
           <div className="max-w-sm">
             <Link href="/" className="flex items-center gap-2">

@@ -34,8 +34,8 @@ export function WhyPrimexSection() {
   ];
 
   return (
-    <section className="py-24 bg-[var(--background)] overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="section-spacing bg-[var(--background)] overflow-hidden">
+      <div className="max-w-7xl mx-auto container-padding">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Left Column: Content */}
           <div>

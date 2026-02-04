@@ -16,7 +16,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen bg-[var(--background)]">
       
       {/* 1. Hero Section */}
-      <section className="relative flex flex-col justify-center min-h-[90vh] px-4 pt-24 pb-12 overflow-hidden sm:px-6 lg:px-8">
+      <section className="relative flex flex-col justify-center min-h-[90vh] container-padding pt-32 pb-20 overflow-hidden">
         {/* Premium Abstract Tech Background - Best Option */}
         <div className="absolute inset-0 z-0 overflow-hidden">
             {/* Light Mode Background: Grey/Silver Tech (More Contrast) */}
@@ -24,7 +24,7 @@ export default function Home() {
               src="/hero-bg-mountains.jpg"
               alt="Geometric Mountain Tech Background"
               fill
-              className="object-cover dark:hidden"
+              className="object-cover object-center dark:hidden"
               priority
             />
             
@@ -33,7 +33,7 @@ export default function Home() {
               src="/hero-bg-dark.jpg"
               alt="Futuristic Network Background"
               fill
-              className="object-cover hidden dark:block"
+              className="object-cover object-center hidden dark:block"
               priority
             />
 
@@ -47,32 +47,32 @@ export default function Home() {
             <div className="absolute inset-0 bg-gradient-to-t from-[var(--background)] via-transparent to-transparent" />
           </div>
         
-        <div className="relative z-10 max-w-5xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--muted)]/50 border border-[var(--border)] mb-8 text-xs sm:text-sm text-[var(--muted-foreground)]">
+        <div className="relative z-10 max-w-5xl mx-auto text-center flex flex-col items-center">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--muted)]/50 border border-[var(--border)] mb-8 text-xs sm:text-sm text-[var(--muted-foreground)] backdrop-blur-sm">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--accent)] opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--accent)]"></span>
             </span>
             Trusted by 50+ Global Enterprises
           </div>
-          <h1 className="text-4xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl md:text-6xl lg:text-7xl leading-tight drop-shadow-sm">
-            We Build <br />
-            <TextRotator /> <br />
+          <h1 className="text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-5xl md:text-6xl lg:text-7xl leading-tight drop-shadow-sm w-full max-w-4xl">
+            We Build <br className="hidden sm:block" />
+            <TextRotator /> <br className="hidden sm:block" />
             For Global Enterprises.
           </h1>
-          <p className="mt-6 max-w-2xl mx-auto text-base font-medium text-[var(--foreground)] sm:text-lg lg:text-xl leading-relaxed drop-shadow-md">
+          <p className="mt-6 max-w-2xl mx-auto text-base font-medium text-[var(--foreground)] sm:text-lg lg:text-xl leading-relaxed drop-shadow-md px-4 sm:px-0">
             Primex 360 is a technology solutions company that partners with businesses across industries to design, develop, and deliver scalable digital platforms, infrastructure, and product systems.
           </p>
-          <div className="flex flex-col items-center justify-center gap-4 mt-12 sm:flex-row">
+          <div className="flex flex-col items-center justify-center gap-4 mt-12 sm:flex-row w-full sm:w-auto">
             <Link
               href="/contact"
-              className="group inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white transition-all rounded-full bg-[var(--accent)] hover:bg-[var(--accent-dark)] shadow-lg shadow-[var(--accent)]/20 hover:shadow-xl hover:shadow-[var(--accent)]/30 hover:-translate-y-0.5 hover:scale-105"
+              className="group inline-flex items-center justify-center w-full sm:w-auto px-8 py-4 text-base font-semibold text-white transition-all rounded-full bg-[var(--accent)] hover:bg-[var(--accent-dark)] shadow-lg shadow-[var(--accent)]/20 hover:shadow-xl hover:shadow-[var(--accent)]/30 hover:-translate-y-0.5 hover:scale-105"
             >
               Talk to Our Team
             </Link>
             <Link
               href="/services"
-              className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-[var(--foreground)] transition-all border-2 rounded-full border-[var(--border)] bg-[var(--background)]/50 backdrop-blur-sm hover:bg-[var(--muted)]/50 hover:border-[var(--accent)] hover:shadow-lg"
+              className="inline-flex items-center justify-center w-full sm:w-auto px-8 py-4 text-base font-semibold text-[var(--foreground)] transition-all border-2 rounded-full border-[var(--border)] bg-[var(--background)]/50 backdrop-blur-sm hover:bg-[var(--muted)]/50 hover:border-[var(--accent)] hover:shadow-lg"
             >
               Explore What We Do
             </Link>
@@ -87,9 +87,9 @@ export default function Home() {
       <ExpertiseSection />
 
       {/* 5. Case Studies Preview */}
-      <section className="py-24 bg-[var(--muted)]/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+      <section className="section-spacing bg-[var(--muted)]/30">
+        <div className="max-w-7xl mx-auto container-padding">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             {/* Left Column: Header & Image */}
             <div className="space-y-8 order-last lg:order-first">
                <ScrollReveal>
@@ -171,11 +171,10 @@ export default function Home() {
       <NewsletterSignup />
 
       {/* 11. CTA Section */}
-      <section className="py-32 relative overflow-hidden">
+      <section className="section-spacing relative overflow-hidden">
         
-
         <div className="absolute inset-0 bg-[var(--accent)]/5 z-0" />
-        <div className="relative z-10 max-w-4xl mx-auto text-center px-4">
+        <div className="relative z-10 max-w-4xl mx-auto text-center container-padding">
           <h2 className="text-4xl font-bold text-[var(--foreground)] sm:text-5xl">Let’s Build Something Reliable</h2>
           <p className="mt-6 text-xl text-[var(--muted-foreground)]">Whether you’re launching a new platform, upgrading existing systems, or solving complex technology challenges, Primex 360 is ready to help.</p>
           <div className="mt-10">
