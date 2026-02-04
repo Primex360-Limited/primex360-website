@@ -31,7 +31,15 @@ const itemVariants = {
 export function ExpertiseSection() {
   return (
     <section className="py-32 border-t border-[var(--border)] bg-[var(--background)] relative overflow-hidden">
-      
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0 opacity-10 dark:opacity-20 pointer-events-none">
+        <Image
+          src="/hero-bg-chip.jpg"
+          alt="Microchip Background"
+          fill
+          className="object-cover"
+        />
+      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="max-w-3xl mb-20">
