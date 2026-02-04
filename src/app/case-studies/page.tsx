@@ -62,7 +62,7 @@ export default function CaseStudies() {
   return (
     <div className="bg-[var(--background)] min-h-screen">
        {/* Page Header */}
-       <section className="relative py-32 px-4 sm:px-6 lg:px-8 overflow-hidden">
+       <section className="relative section-spacing container-padding overflow-hidden">
          {/* Background Image */}
          <div className="absolute inset-0 z-0 opacity-10 dark:opacity-20 pointer-events-none">
             <Image
@@ -90,8 +90,8 @@ export default function CaseStudies() {
        </section>
 
        {/* Intro Section */}
-       <section className="py-16 bg-[var(--muted)]/30">
-         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+       <section className="section-spacing bg-[var(--muted)]/30">
+         <div className="max-w-7xl mx-auto container-padding text-center">
            <ScrollReveal>
              <h2 className="text-3xl font-bold text-[var(--foreground)] sm:text-4xl mb-6">Proven Delivery Across Industries</h2>
              <p className="text-lg text-[var(--muted-foreground)] max-w-3xl mx-auto">
@@ -102,8 +102,8 @@ export default function CaseStudies() {
        </section>
 
        {/* Case Studies List */}
-       <section className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-         <div className="space-y-24">
+       <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+         <div className="space-y-16 lg:space-y-24">
             {cases.map((study, i) => (
               <ScrollReveal key={i} delay={i * 0.1}>
                 <div className={`group grid lg:grid-cols-2 gap-12 items-start border border-[var(--border)] rounded-3xl p-8 bg-[var(--card)] transition-all shadow-sm hover:shadow-md ${study.theme.border}`}>

@@ -56,9 +56,9 @@ const itemVariants = {
 
 export function HowWeBuildSection() {
   return (
-    <section className="py-24 bg-[var(--background)] relative overflow-hidden">
+    <section className="section-spacing bg-[var(--background)] relative overflow-hidden">
       
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto container-padding relative z-10">
         <div className="max-w-3xl mx-auto text-center mb-20">
           <h2 className="text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl mb-4">
             How We Build

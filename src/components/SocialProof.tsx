@@ -32,8 +32,8 @@ export function SocialProof() {
   ];
 
   return (
-    <section className="py-24 bg-[var(--muted)]/30 border-y border-[var(--border)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="section-spacing bg-[var(--muted)]/30 border-y border-[var(--border)]">
+      <div className="max-w-7xl mx-auto container-padding">
         <ScrollReveal>
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-[var(--foreground)] sm:text-4xl mb-4">

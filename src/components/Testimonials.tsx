@@ -31,7 +31,7 @@ export default function Testimonials() {
      },
    ];
    return (
-     <section className="mx-auto max-w-6xl px-4 py-24">
+     <section className="mx-auto max-w-6xl container-padding section-spacing">
       <h2 className="text-center text-3xl font-semibold tracking-tight text-[var(--foreground)]">
         What Our Clients Say
       </h2>
