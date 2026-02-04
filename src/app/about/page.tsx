@@ -21,7 +21,7 @@ export default function About() {
   return (
     <div className="bg-[var(--background)] min-h-screen">
        {/* 1. Page Header */}
-       <section className="relative py-32 px-4 sm:px-6 lg:px-8 overflow-hidden">
+       <section className="relative section-spacing container-padding overflow-hidden">
          {/* Background Image */}
          <div className="absolute inset-0 z-0 opacity-10 dark:opacity-20 pointer-events-none">
             <Image
@@ -46,8 +46,8 @@ export default function About() {
        </section>
 
        {/* 2. Our Story */}
-       <section className="py-24 border-t border-[var(--border)] bg-[var(--background)]">
-         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+       <section className="section-spacing border-t border-[var(--border)] bg-[var(--background)]">
+         <div className="max-w-7xl mx-auto container-padding">
            <div className="grid lg:grid-cols-2 gap-16 items-center">
              <ScrollReveal>
                <div>
@@ -87,8 +87,8 @@ export default function About() {
        </section>
 
        {/* 3. Mission & Vision */}
-       <section className="py-24 bg-[var(--muted)]/20 border-y border-[var(--border)]">
-         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+       <section className="section-spacing bg-[var(--muted)]/20 border-y border-[var(--border)]">
+         <div className="max-w-7xl mx-auto container-padding">
            <div className="grid md:grid-cols-2 gap-8">
              {/* Mission */}
             <ScrollReveal>

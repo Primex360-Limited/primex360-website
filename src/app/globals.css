@@ -81,3 +81,13 @@ h1, h2, h3, h4, h5, h6 {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+
+/* Global Container Utility - Consistent Padding */
+.container-padding {
+  @apply px-6 sm:px-8 md:px-12 lg:px-16 xl:px-24;
+}
+
+/* Section Spacing Utility */
+.section-spacing {
+  @apply py-16 sm:py-24 lg:py-32;
+}

@@ -48,12 +48,12 @@ export default function Contact() {
 
   return (
     <div className="bg-[var(--background)] min-h-screen">
-      <section className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="grid lg:grid-cols-2 gap-16">
+      <section className="section-spacing container-padding max-w-7xl mx-auto">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
           
           {/* Contact Info */}
           <div>
-            <h1 className="text-4xl font-bold text-[var(--foreground)] sm:text-5xl">Let&apos;s Talk.</h1>
+            <h1 className="text-4xl font-bold text-[var(--foreground)] sm:text-5xl lg:text-6xl">Let&apos;s Talk.</h1>
             <p className="mt-6 text-xl text-[var(--muted-foreground)]">
               Have a project in mind? We&apos;d love to hear from you. Tell us about your goals and we&apos;ll help you achieve them.
             </p>

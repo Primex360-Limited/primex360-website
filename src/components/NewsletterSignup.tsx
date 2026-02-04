@@ -38,8 +38,8 @@ export function NewsletterSignup() {
 
   return (
     <ScrollReveal>
-      <section className="py-24 bg-gradient-to-br from-[var(--accent)]/10 via-[var(--muted)]/30 to-[var(--accent)]/5 border-y border-[var(--border)]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="section-spacing bg-gradient-to-br from-[var(--accent)]/10 via-[var(--muted)]/30 to-[var(--accent)]/5 border-y border-[var(--border)]">
+        <div className="max-w-4xl mx-auto container-padding text-center">
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[var(--accent)]/10 mb-6">
             <Mail className="w-8 h-8 text-[var(--accent)]" />
           </div>

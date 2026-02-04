@@ -23,7 +23,7 @@ export function TextRotator() {
   }, []);
 
   return (
-    <span className="inline-flex h-[1.2em] w-auto items-center justify-start overflow-hidden align-bottom text-[var(--accent)]">
+    <span className="relative inline-flex flex-col h-auto w-auto min-w-[200px] sm:min-w-[400px] md:min-w-[500px] justify-center overflow-hidden align-middle text-[var(--accent)] vertical-align-middle">
       <AnimatePresence mode="wait">
         <motion.span
           key={words[index]}
@@ -31,11 +31,15 @@ export function TextRotator() {
           animate={{ y: "0%", opacity: 1 }}
           exit={{ y: "-100%", opacity: 0 }}
           transition={{ duration: 0.5, ease: "easeInOut" }}
-          className="block whitespace-nowrap"
+          className="absolute inset-0 flex items-center justify-center whitespace-normal text-center"
         >
           {words[index]}
         </motion.span>
       </AnimatePresence>
+      {/* Invisible placeholder to maintain width/height based on the longest word */}
+      <span className="invisible opacity-0 whitespace-normal px-1 text-center">
+        Backend & API Architecture
+      </span>
     </span>
   );
 }
