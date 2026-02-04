@@ -91,30 +91,30 @@ export default function About() {
          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
            <div className="grid md:grid-cols-2 gap-8">
              {/* Mission */}
-             <ScrollReveal>
-               <div className="h-full p-10 rounded-3xl bg-[var(--background)] border border-[var(--border)] shadow-sm hover:border-[var(--accent)] transition-all duration-300">
-                 <div className="w-14 h-14 rounded-2xl bg-[var(--accent)]/10 text-[var(--accent)] flex items-center justify-center mb-6">
-                   <Target className="w-8 h-8" />
-                 </div>
-                 <h2 className="text-2xl font-bold text-[var(--foreground)] mb-4">Our Mission</h2>
-                 <p className="text-lg text-[var(--muted-foreground)] leading-relaxed">
-                   To empower businesses with technology solutions that are scalable, secure, and built for real-world growth.
-                 </p>
-               </div>
-             </ScrollReveal>
+            <ScrollReveal>
+              <div className="h-full p-10 rounded-3xl bg-[var(--background)] border border-[var(--border)] shadow-sm hover:border-rose-500 transition-all duration-300 group">
+                <div className="w-14 h-14 rounded-2xl bg-rose-500/10 text-rose-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                  <Target className="w-8 h-8" />
+                </div>
+                <h2 className="text-2xl font-bold text-[var(--foreground)] mb-4">Our Mission</h2>
+                <p className="text-lg text-[var(--muted-foreground)] leading-relaxed">
+                  To empower businesses with technology solutions that are scalable, secure, and built for real-world growth.
+                </p>
+              </div>
+            </ScrollReveal>
 
-             {/* Vision */}
-             <ScrollReveal delay={0.2}>
-               <div className="h-full p-10 rounded-3xl bg-[var(--background)] border border-[var(--border)] shadow-sm hover:border-[var(--accent)] transition-all duration-300">
-                 <div className="w-14 h-14 rounded-2xl bg-[var(--accent)]/10 text-[var(--accent)] flex items-center justify-center mb-6">
-                   <Lightbulb className="w-8 h-8" />
-                 </div>
-                 <h2 className="text-2xl font-bold text-[var(--foreground)] mb-4">Our Vision</h2>
-                 <p className="text-lg text-[var(--muted-foreground)] leading-relaxed">
-                   To become a trusted technology partner for businesses across Africa and beyond, delivering platforms and systems that enable innovation, compliance, and operational excellence.
-                 </p>
-               </div>
-             </ScrollReveal>
+            {/* Vision */}
+            <ScrollReveal delay={0.2}>
+              <div className="h-full p-10 rounded-3xl bg-[var(--background)] border border-[var(--border)] shadow-sm hover:border-amber-500 transition-all duration-300 group">
+                <div className="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-600 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                  <Lightbulb className="w-8 h-8" />
+                </div>
+                <h2 className="text-2xl font-bold text-[var(--foreground)] mb-4">Our Vision</h2>
+                <p className="text-lg text-[var(--muted-foreground)] leading-relaxed">
+                  To become a trusted technology partner for businesses across Africa and beyond, delivering platforms and systems that enable innovation, compliance, and operational excellence.
+                </p>
+              </div>
+            </ScrollReveal>
            </div>
          </div>
        </section>
@@ -135,16 +135,16 @@ export default function About() {
 
            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
              {[
-               { icon: Layers, title: "Modular & Scalable Engineering" },
-               { icon: Building2, title: "Industry-Adaptable Solutions" },
-               { icon: BookOpen, title: "Clear Documentation & Delivery" },
-               { icon: TrendingUp, title: "Long-Term Thinking Beyond MVPs" },
-               { icon: Users, title: "Strong Collaboration with Clients" },
-               { icon: CheckCircle2, title: "Reliable & Accountable Execution" }
+               { icon: Layers, title: "Modular & Scalable Engineering", color: "text-blue-500", bg: "bg-blue-500/10", border: "border-blue-200 dark:border-blue-900" },
+               { icon: Building2, title: "Industry-Adaptable Solutions", color: "text-purple-500", bg: "bg-purple-500/10", border: "border-purple-200 dark:border-purple-900" },
+               { icon: BookOpen, title: "Clear Documentation & Delivery", color: "text-emerald-500", bg: "bg-emerald-500/10", border: "border-emerald-200 dark:border-emerald-900" },
+               { icon: TrendingUp, title: "Long-Term Thinking Beyond MVPs", color: "text-orange-500", bg: "bg-orange-500/10", border: "border-orange-200 dark:border-orange-900" },
+               { icon: Users, title: "Strong Collaboration with Clients", color: "text-pink-500", bg: "bg-pink-500/10", border: "border-pink-200 dark:border-pink-900" },
+               { icon: CheckCircle2, title: "Reliable & Accountable Execution", color: "text-cyan-500", bg: "bg-cyan-500/10", border: "border-cyan-200 dark:border-cyan-900" }
              ].map((item, i) => (
                <ScrollReveal key={i} delay={i * 0.1}>
-                 <div className="flex items-center gap-4 p-6 rounded-2xl bg-[var(--muted)]/30 border border-[var(--border)] hover:bg-[var(--muted)]/50 transition-all">
-                   <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-[var(--background)] text-[var(--accent)] flex items-center justify-center border border-[var(--border)]">
+                 <div className={`flex items-center gap-4 p-6 rounded-2xl bg-[var(--background)] border hover:shadow-lg transition-all duration-300 group ${item.border}`}>
+                   <div className={`flex-shrink-0 w-12 h-12 rounded-xl ${item.bg} ${item.color} flex items-center justify-center border border-current/20`}>
                      <item.icon className="w-6 h-6" />
                    </div>
                    <h3 className="text-lg font-semibold text-[var(--foreground)]">{item.title}</h3>
@@ -178,19 +178,19 @@ export default function About() {
                    </h2>
                    <div className="space-y-6">
                      {[
-                       { icon: Rocket, title: "Startups", desc: "Launching new digital products with speed and scalability." },
-                       { icon: Building2, title: "Enterprises", desc: "Modernizing legacy systems for efficiency and growth." },
-                       { icon: Layout, title: "Platform Builders", desc: "Businesses building platforms for customers and partners." },
-                       { icon: ShieldCheck, title: "Security-First Orgs", desc: "Organizations requiring secure onboarding and compliance." }
+                       { icon: Rocket, title: "Startups", desc: "Launching new digital products with speed and scalability.", color: "text-amber-500", bg: "bg-amber-500/10" },
+                       { icon: Building2, title: "Enterprises", desc: "Modernizing legacy systems for efficiency and growth.", color: "text-blue-600", bg: "bg-blue-600/10" },
+                       { icon: Layout, title: "Platform Builders", desc: "Businesses building platforms for customers and partners.", color: "text-indigo-500", bg: "bg-indigo-500/10" },
+                       { icon: ShieldCheck, title: "Security-First Orgs", desc: "Organizations requiring secure onboarding and compliance.", color: "text-emerald-500", bg: "bg-emerald-500/10" }
                      ].map((item, i) => (
-                       <div key={i} className="flex gap-4">
+                       <div key={i} className="flex gap-4 group">
                          <div className="flex-shrink-0 mt-1">
-                           <div className="w-10 h-10 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] flex items-center justify-center">
+                           <div className={`w-10 h-10 rounded-full ${item.bg} ${item.color} flex items-center justify-center transition-transform group-hover:scale-110`}>
                              <item.icon className="w-5 h-5" />
                            </div>
                          </div>
                          <div>
-                           <h3 className="text-xl font-bold text-[var(--foreground)]">{item.title}</h3>
+                           <h3 className="text-xl font-bold text-[var(--foreground)] group-hover:text-[var(--foreground)] transition-colors">{item.title}</h3>
                            <p className="text-[var(--muted-foreground)]">{item.desc}</p>
                          </div>
                        </div>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Code, Layers, Globe, Lock, MessageSquare } from "lucide-react";
+import { ArrowRight, Globe } from "lucide-react";
 import { TextRotator } from "@/components/TextRotator";
 import { ExpertiseSection } from "@/components/ExpertiseSection";
 import { ClientsSection } from "@/components/ClientsSection";
@@ -83,54 +83,6 @@ export default function Home() {
       {/* 2. Clients Section */}
       <ClientsSection />
 
-      {/* 3. What We Do (Solutions Overview) */}
-      <section className="py-24 bg-[var(--background)] relative overflow-hidden">
-        {/* Background Image */}
-        <div className="absolute inset-0 z-0 opacity-10 dark:opacity-20 pointer-events-none">
-            <Image
-              src="/hero-bg-chip.jpg"
-              alt="Microchip Background"
-              fill
-              className="object-cover"
-            />
-        </div>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal>
-            <div className="mb-16">
-              <h2 className="text-3xl font-bold text-[var(--foreground)] sm:text-4xl">Engineered for Excellence.</h2>
-              <p className="mt-4 text-lg text-[var(--muted-foreground)]">Strategic solutions for complex digital challenges.</p>
-            </div>
-          </ScrollReveal>
-          
-          <div className="grid gap-8 md:grid-cols-2">
-            {[
-              { 
-                title: "Identity Verification", 
-                href: "/solutions/identity-verification",
-                icon: <Lock className="w-8 h-8 mb-4 text-[var(--accent)]" />, 
-                desc: "Secure onboarding, authentication, and compliance workflows." 
-              },
-              { 
-                title: "Communication & Messaging", 
-                href: "/solutions/communication-messaging",
-                icon: <MessageSquare className="w-8 h-8 mb-4 text-[var(--accent)]" />, 
-                desc: "Reliable communication across SMS, Email, WhatsApp, and notification channels." 
-              },
-            ].map((card, i) => (
-              <ScrollReveal key={i} delay={i * 0.1}>
-                <Link href={card.href} className="block group h-full">
-                  <div className="h-full p-8 border border-[var(--border)] rounded-2xl bg-[var(--muted)]/50 hover:bg-[var(--muted)] transition-all hover:-translate-y-1 hover:shadow-lg">
-                    {card.icon}
-                    <h3 className="text-xl font-semibold text-[var(--foreground)]">{card.title}</h3>
-                    <p className="mt-3 text-[var(--muted-foreground)]">{card.desc}</p>
-                  </div>
-                </Link>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* 4. Services Breakdown (Replaced with ExpertiseSection) */}
       <ExpertiseSection />
 
@@ -177,8 +129,8 @@ export default function Home() {
 
               <div className="grid gap-6">
                 {[
-                   { title: "Fintech Evolution", industry: "Finance", result: "+200% Transaction Speed" },
-                   { title: "Global Logistics Core", industry: "Supply Chain", result: "Real-time Tracking at Scale" },
+                   { title: "Identity & Verification", industry: "Regulated Platform", result: "Faster Onboarding & Compliance" },
+                   { title: "White-Label Platform", industry: "Infrastructure", result: "New Revenue Model Enabled" },
                 ].map((study, i) => (
                   <ScrollReveal key={i} delay={0.3 + (i * 0.1)}>
                     <div className="p-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors group">
