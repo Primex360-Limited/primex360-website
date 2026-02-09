@@ -9,30 +9,30 @@ export default function Testimonials() {
        role: "CTO, Betchief.ng",
        rating: 5,
        avatar:
-         "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3",
-     },
-     {
-       quote:
-         "The real estate management platform Primex360 developed for us has revolutionized how we handle properties. Our team's productivity increased by 40% and client satisfaction is at an all-time high.",
-       name: "Amina Bello",
-       role: "Operations Director, Villanova Realty",
-       rating: 5,
-       avatar:
-         "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3",
-     },
-     {
-       quote:
-         "Working with Primex360 transformed our digital infrastructure. Their expertise in fintech solutions helped us scale from startup to market leader. The platform is robust, secure, and user-friendly.",
-       name: "Tunde Adeyemi",
-       role: "Founder & CEO, BetPanda",
-       rating: 5,
-       avatar:
-         "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=256&auto=format&fit=crop&ixlib=rb-4.0.3",
-     },
+        "/image1.jpg",
+    },
+    {
+      quote:
+        "The real estate management platform Primex360 developed for us has revolutionized how we handle properties. Our team's productivity increased by 40% and client satisfaction is at an all-time high.",
+      name: "Amina Bello",
+      role: "Operations Director, Villanova Realty",
+      rating: 5,
+      avatar:
+        "/image3.jpg",
+    },
+    {
+      quote:
+        "Working with Primex360 transformed our digital infrastructure. Their expertise in fintech solutions helped us scale from startup to market leader. The platform is robust, secure, and user-friendly.",
+      name: "Tunde Adeyemi",
+      role: "Founder & CEO, BetPanda",
+      rating: 5,
+      avatar:
+        "/image2.jpg",
+    },
    ];
    return (
      <section className="mx-auto max-w-6xl container-padding section-spacing">
-      <h2 className="text-center text-3xl font-semibold tracking-tight text-[var(--foreground)]">
+      <h2 className="text-center text-2xl font-semibold tracking-tight text-[var(--foreground)]">
         What Our Clients Say
       </h2>
       <div className="mt-10 grid gap-6 sm:grid-cols-2 md:grid-cols-3">
