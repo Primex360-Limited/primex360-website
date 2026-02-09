@@ -33,7 +33,7 @@ export async function POST(req: Request) {
     
     // Determine sender address based on environment or configuration
     // If domain is not verified yet, use the Resend testing domain
-    const senderEmail = process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev";
+    const senderEmail = process.env.RESEND_FROM_EMAIL || "info@primex360.com";
     
     // Send Email
     const { data, error } = await resend.emails.send({

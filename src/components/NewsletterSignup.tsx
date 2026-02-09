@@ -26,14 +26,32 @@ export function NewsletterSignup() {
       return;
     }
 
-    // In production, integrate with your email service (Resend, Mailchimp, etc.)
-    // For now, we'll simulate success
-    setTimeout(() => {
+    // Integrate with Newsletter API
+    try {
+      const response = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Failed to subscribe");
+      }
+
       setStatus("success");
       showToast("Successfully subscribed! Check your email for confirmation.", "success");
       setEmail("");
       setTimeout(() => setStatus("idle"), 3000);
-    }, 1000);
+    } catch (error) {
+      console.error("Newsletter error:", error);
+      showToast(
+        error instanceof Error ? error.message : "Something went wrong. Please try again.",
+        "error"
+      );
+      setStatus("idle");
+    }
   };
 
   return (

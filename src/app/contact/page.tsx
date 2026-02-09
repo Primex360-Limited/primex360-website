@@ -17,7 +17,7 @@ export default function Contact() {
       const data = {
         name: formData.get("name"),
         email: formData.get("email"),
-        company: formData.get("company"),
+        company: formData.get("company"), // Fixed: Matches the input id="company"
         message: formData.get("message"),
       };
 
@@ -105,6 +105,7 @@ export default function Contact() {
                   <input
                     type="email"
                     id="email"
+                    name="email"
                     required
                     className="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-4 py-3 text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)] transition-colors"
                     placeholder="john@company.com"
@@ -117,6 +118,7 @@ export default function Contact() {
                 <input
                   type="text"
                   id="company"
+                  name="company"
                   className="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-4 py-3 text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)] transition-colors"
                   placeholder="Your Company Ltd."
                 />
