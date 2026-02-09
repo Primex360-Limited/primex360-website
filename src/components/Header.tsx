@@ -17,6 +17,7 @@ export default function Header() {
     // "What We Do" is handled separately due to dropdown
     { name: "Case Studies", href: "/case-studies" },
     { name: "About Us", href: "/about" },
+    { name: "FAQ", href: "/faq" },
     { name: "Contact", href: "/contact" },
   ];
 

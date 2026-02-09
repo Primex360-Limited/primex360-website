@@ -10,6 +10,7 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 import { SocialProof } from "@/components/SocialProof";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import Testimonials from "@/components/Testimonials";
+import { FaqSection } from "@/components/FaqSection";
 
 export default function Home() {
   return (
@@ -167,10 +168,13 @@ export default function Home() {
       {/* 9. Testimonials */}
       <Testimonials />
 
-      {/* 10. Newsletter Signup */}
+      {/* 10. FAQ Section */}
+      <FaqSection />
+
+      {/* 11. Newsletter Signup */}
       <NewsletterSignup />
 
-      {/* 11. CTA Section */}
+      {/* 12. CTA Section */}
       <section className="section-spacing relative overflow-hidden">
         
         <div className="absolute inset-0 bg-[var(--accent)]/5 z-0" />
