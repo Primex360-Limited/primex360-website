@@ -11,13 +11,13 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
+  const [mobileResourcesOpen, setMobileResourcesOpen] = useState(false);
 
   const navLinks = [
     // "Solutions" handled by dropdown
     // "What We Do" is handled separately due to dropdown
-    { name: "Case Studies", href: "/case-studies" },
+    // "Resources" handled by dropdown
     { name: "About Us", href: "/about" },
-    { name: "FAQ", href: "/faq" },
     { name: "Contact", href: "/contact" },
   ];
 
@@ -49,6 +49,13 @@ export default function Header() {
         
         {/* Desktop Nav */}
         <nav className="hidden md:flex md:gap-8 items-center" aria-label="Main navigation">
+          <Link
+            href="/"
+            className="text-sm font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:ring-offset-2 rounded"
+          >
+            Home
+          </Link>
+
           {/* What We Do Dropdown */}
           <div className="relative group">
             <button className="flex items-center gap-1 text-sm font-medium text-[var(--muted-foreground)] transition-colors group-hover:text-[var(--foreground)] focus:outline-none">
@@ -101,6 +108,30 @@ export default function Header() {
             </div>
           </div>
 
+          {/* Resources Dropdown */}
+          <div className="relative group">
+            <button className="flex items-center gap-1 text-sm font-medium text-[var(--muted-foreground)] transition-colors group-hover:text-[var(--foreground)] focus:outline-none">
+              Resources
+              <ChevronDown className="w-4 h-4 transition-transform group-hover:rotate-180" />
+            </button>
+            <div className="absolute left-0 top-full pt-4 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+              <div className="bg-[var(--background)] border border-[var(--border)] rounded-xl shadow-lg p-2 flex flex-col gap-1 overflow-hidden">
+                <Link
+                  href="/case-studies"
+                  className="block px-3 py-2 text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--muted)] rounded-lg transition-colors"
+                >
+                  Case Studies
+                </Link>
+                <Link
+                  href="/faq"
+                  className="block px-3 py-2 text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--muted)] rounded-lg transition-colors"
+                >
+                  FAQ
+                </Link>
+              </div>
+            </div>
+          </div>
+
           {navLinks.map((link) => (
             <Link
               key={link.name}
@@ -136,6 +167,14 @@ export default function Header() {
         <nav className="md:hidden max-h-[calc(100vh-4rem)] overflow-y-auto" aria-label="Mobile navigation">
           <div className="space-y-1 px-2 pb-3 pt-2 sm:px-3 bg-[var(--background)] border-b border-[var(--border)]">
             
+            <Link
+              href="/"
+              className="block rounded-md px-3 py-2 text-base font-medium text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:ring-offset-2"
+              onClick={() => setOpen(false)}
+            >
+              Home
+            </Link>
+
             {/* Mobile What We Do Dropdown */}
             <div>
               <button 
@@ -187,6 +226,36 @@ export default function Header() {
                     onClick={() => setOpen(false)}
                   >
                     Communication & Messaging
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            {/* Mobile Resources Dropdown */}
+            <div>
+              <button 
+                onClick={() => setMobileResourcesOpen(!mobileResourcesOpen)}
+                className="flex w-full items-center justify-between rounded-md px-3 py-2 text-base font-medium text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+              >
+                Resources
+                <ChevronDown className={`w-4 h-4 transition-transform ${mobileResourcesOpen ? "rotate-180" : ""}`} />
+              </button>
+              
+              {mobileResourcesOpen && (
+                <div className="pl-6 space-y-1 mt-1 border-l-2 border-[var(--border)] ml-3">
+                  <Link
+                    href="/case-studies"
+                    className="block px-3 py-2 text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                    onClick={() => setOpen(false)}
+                  >
+                    Case Studies
+                  </Link>
+                  <Link
+                    href="/faq"
+                    className="block px-3 py-2 text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                    onClick={() => setOpen(false)}
+                  >
+                    FAQ
                   </Link>
                 </div>
               )}
