@@ -35,15 +35,15 @@ export default async function ServicePage({ params }: PageProps) {
           <div className="absolute inset-0 bg-gradient-to-b from-[var(--muted)]/20 to-[var(--background)]"></div>
         </div>
 
+        <Link 
+          href="/services"
+          className="absolute top-24 left-4 md:left-8 z-20 inline-flex items-center justify-center p-2 text-[var(--muted-foreground)] hover:text-[var(--accent)] transition-colors rounded-full hover:bg-[var(--accent)]/10"
+          aria-label="Back to What We Do"
+        >
+          <ArrowLeft className="w-6 h-6" />
+        </Link>
+
         <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <Link 
-            href="/services"
-            className="inline-flex items-center text-sm font-medium text-[var(--muted-foreground)] hover:text-[var(--accent)] mb-8 transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Back to What We Do
-          </Link>
-          
           <div className="inline-flex items-center justify-center p-3 rounded-2xl bg-[var(--accent)]/10 text-[var(--accent)] mb-6">
             <Icon className="w-8 h-8" />
           </div>
